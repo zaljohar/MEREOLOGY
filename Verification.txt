@@ -1,0 +1,123 @@
+Lean 4.24.0
+
+lake build
+✔ [67/71] Built Mereology.HODNaming (1.1s)
+✔ [68/71] Built Mereology.LabelReadback (2.5s)
+✔ [69/71] Built Mereology.HODReverseModel (1.2s)
+✔ [70/71] Built Mereology (562ms)
+Build completed successfully (71 jobs).
+
+lake env lean --trust=0 Verification.lean
+'Mereology.Core.below_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.cofinal_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.encoded_function_bounded' does not depend on any axioms
+'Mereology.Core.aggregate_name_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.pair_name_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_name_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.bisim_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_empty' does not depend on any axioms
+'Mereology.Core.graph_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.bounded_subset_collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_class_comprehension' does not depend on any axioms
+'Mereology.Core.graph_class_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_separation_schema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.collect_bounded_graph_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_names_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.graph_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RankedProfiles.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.full_theory_iff' does not depend on any axioms
+'Mereology.OpenFormula.eval_subst' depends on axioms: [propext, Quot.sound]
+'Mereology.OpenFormula.definable₁' depends on axioms: [propext, Quot.sound]
+'Mereology.OpenFormula.definable₂' depends on axioms: [propext, Quot.sound]
+'Mereology.Interpretation.translate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ClassFormula.eval_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.interpreted_class_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.interpreted_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.interpreted_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.holds_iff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.quotient_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.quotient_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Core.quotient_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.TwoSortedSetAxioms.classReplacement' does not depend on any axioms
+'Mereology.Core.exists_two_sorted_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OpenFormula.name_from_two_markers' depends on axioms: [propext, Quot.sound]
+'Mereology.pure_name_of_private_tag' depends on axioms: [propext, Quot.sound]
+'Mereology.pure_name_of_unique_empty_payload' depends on axioms: [propext, Quot.sound]
+'Mereology.pure_name_of_unique_nonempty_payload' depends on axioms: [propext, Quot.sound]
+Mereology.HistoryAlgebra.history_exists.{u, v} {I : Type u} {U : Type v} {O : Mereology.OrdinalFrame I}
+  {C : Mereology.PayloadCodes I U O} (A : Mereology.HistoryAlgebra C) (S : Mereology.PrivateStages U O)
+  (P : A.HistoryPrinciples S) (i : I) : Mereology.ExistsUnique fun h => A.Good S i h
+Mereology.HistoryEncoding.reverse_full_model.{u, v, w} {I : Type u} {U Cl : Type v} {D : Type w}
+  {N : Mereology.TwoSortedModel U Cl} {O : Mereology.OrdinalFrame I} {V : Mereology.OrdinalPresentation N O}
+  (E : Mereology.HistoryEncoding V) (T : Mereology.TwoSortedSetAxioms N) (S : Mereology.PrivateStages U O)
+  (G : (E.historyAlgebra T).ClassRepresentations S V)
+  (R : Mereology.ProfileAggregates (Mereology.OrdinalStages.profileFrame (E.hierarchy T S G)) D)
+  (complete : ∀ (x : U), N.OrdinalSet x → ∃ i, x = V.ord i) (F : E.ProfileTranslations T R)
+  (hEnabled : S.enabled = true) : Nonempty (Mereology.FullTheory R.structureOf)
+'Mereology.PrivateStages.ofEnumeration' does not depend on any axioms
+'Mereology.OrdinalStages.Hierarchy.agrees' depends on axioms: [propext, Quot.sound]
+'Mereology.StageSets.levels_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.HistoryAlgebra.history_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.HistoryAlgebra.hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.HistoryAlgebra.codedStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OrdinalPresentation.class_least' does not depend on any axioms
+'Mereology.HistoryAlgebra.principles_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.HistoryEncoding.historyAlgebra' depends on axioms: [Classical.choice]
+'Mereology.OrdinalPresentation.bounded_set' does not depend on any axioms
+'Mereology.HistoryEncoding.ambientClassOperations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OrdinalStages.profileFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ProfileAggregates.below_iff' depends on axioms: [propext, Classical.choice]
+'Mereology.OrdinalStages.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OrdinalStages.reverse_full_model_from_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.HistoryEncoding.reverse_full_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mereology.ReverseGlobalChoice.reverse_model_of_globalChoice.{u} {U Cl : Type u} {N : Mereology.TwoSortedModel U Cl}
+  (T : Mereology.TwoSortedSetAxioms N) (h : N.GlobalChoice) : ∃ D M, Nonempty (Mereology.FullTheory M)
+'Mereology.TwoSortedSetAxioms.ordinalPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ClassInterpretation.translate_correct' depends on axioms: [propext, Quot.sound]
+'Mereology.SetLikeClassOrder.hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedCoding.historyEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedHistories.classRepresentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedHistories.admittedClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.reverse_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ReverseGlobalChoice.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ReverseGlobalChoice.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ReverseGlobalChoice.reverse_model_of_globalChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mereology.Core.exists_KelleyMorse.{u} {D : Type u} {M : Mereology.LanguageStructure D} (T : Mereology.Core M) :
+  ∃ S C N, Mereology.KelleyMorse N
+Mereology.KelleyMorse.reverse_model.{u} {U Cl : Type u} {N : Mereology.TwoSortedModel U Cl}
+  (T : Mereology.KelleyMorse N) (h : N.GlobalChoice) : ∃ D M, Nonempty (Mereology.FullTheory M)
+'Mereology.Core.exists_KelleyMorse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.replacement' depends on axioms: [propext, Quot.sound]
+'Mereology.KelleyMorse.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.reverse_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mereology.KelleyMorse.reverse_model_untagged.{u} {U Cl : Type u} {N : Mereology.TwoSortedModel U Cl}
+  (T : Mereology.KelleyMorse N) (G : Mereology.DefinableOrdinalEnumeration N) : ∃ M, Nonempty (Mereology.FullTheory M)
+'Mereology.KelleyMorse.reverse_model_of_definableEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.DefinableOrdinalEnumeration.private_stage_disabled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.DefinableOrdinalEnumeration.reverse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientRecursion.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.GradedValues.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.code_value_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.equivalent_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.member_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.ordinal_code_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.canonical_label_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.exists_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.RepresentedProfiles.decoder_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.GraphInterpretation.translate_correct' depends on axioms: [propext, Quot.sound]
+'Mereology.RepresentedProfiles.labelRead_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.GraphInterpretation.uniform_naming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.GraphInterpretation.named_of_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.reverse_model_untagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.reverse_model_untagged_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

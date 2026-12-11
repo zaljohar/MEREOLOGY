@@ -1,0 +1,6 @@
+name = "MereologyTypeSetTheory"
+version = "0.1.0"
+defaultTargets = ["Mereology"]
+
+[[lean_lib]]
+name = "Mereology"
