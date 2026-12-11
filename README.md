@@ -110,3 +110,9 @@ The formal source hypothesis is `DefinableOrdinalEnumeration`.
 The standard set-theoretic result deriving this hypothesis from
 `V = HOD` and the Marek–Mostowski inner-model theorem are used outside
 the Lean development.
+
+## Finite-tree relative consistency
+
+`Mereology.KelleyMorse.finite_tree_relative_consistency` proves syntactic relative consistency of the paired theory with internal ED from Kelley–Morse with represented Global Choice. The construction uses finite ordered binary trees to make pairing total on atoms.
+
+[SourceProof/README.md](SourceProof/README.md) gives the build and kernel verification commands. [FiniteTreeAudit.md](FiniteTreeAudit.md) records the five locks and seven semantic audits.
