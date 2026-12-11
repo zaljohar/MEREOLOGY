@@ -119,7 +119,7 @@ theorem member_iff {a b : L} : (A.structureOf).Member (A.contents a) (A.contents
   · intro h
     exact ⟨A.single (.inr a),⟨a,rfl,rfl⟩,A.single_part.mpr ((A.label_contents b a).mpr h)⟩
 
-private theorem step_lt {i j : I} (h : (A.structureOf).Step (A.marker i) (A.marker j)) : R.lt i j := by
+theorem step_lt {i j : I} (h : (A.structureOf).Step (A.marker i) (A.marker j)) : R.lt i j := by
   obtain ⟨x,y,hx,hy,hm⟩ := h
   obtain ⟨a,rfl,ha⟩ := A.typed_iff.mp hx
   obtain ⟨b,rfl,hb⟩ := A.typed_iff.mp hy

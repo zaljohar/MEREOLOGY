@@ -411,12 +411,12 @@ private theorem onSingleton_correct (f : ClassTemplate N [.class]) (a : Token T 
   exact ⟨fun ⟨c,hs,hc⟩ => ((singleton_correct T E H _ c a rfl).mp hs) ▸ hc,
     fun h => ⟨(single T E H a).val,single_spec T E H a,h⟩⟩
 
-private def onContents (f : ClassTemplate N [.class]) : ClassTemplate N [.set] :=
+def onContents (f : ClassTemplate N [.class]) : ClassTemplate N [.set] :=
   ClassTemplate.ex .set (ClassTemplate.ex .class
     (((labelToken T E H K).at2 v2 v1).conj
       (((contentsRelation T E H K).at2 v2 v0).conj (f.at1 v0))))
 
-private theorem onContents_correct (f : ClassTemplate N [.class]) (q : N.Ordinal × U) :
+theorem onContents_correct (f : ClassTemplate N [.class]) (q : N.Ordinal × U) :
     (onContents T E H K f).holds (ClassTemplate.val1 N (s := .set) (E.encode q)) ↔
       ∃ a : Label H, a.val = q ∧ f.holds (ClassTemplate.val1 N (s := .class) (contents T E H K a).val) := by
   simp only [onContents,ClassTemplate.holds_ex,ClassTemplate.holds_conj,
@@ -432,14 +432,14 @@ private theorem onContents_correct (f : ClassTemplate N [.class]) (q : N.Ordinal
       (labelToken_correct T E H K _ _).mpr ⟨a,rfl,rfl⟩,
       (contentsRelation_correct T E H K _ _ ⟨a,rfl⟩).mpr ⟨a,rfl,rfl⟩,hf⟩
 
-private def onContentsMarker (f : ClassTemplate N [.class,.class]) : ClassTemplate N [.set,.set] :=
+def onContentsMarker (f : ClassTemplate N [.class,.class]) : ClassTemplate N [.set,.set] :=
   let body : ClassTemplate N [.class,.class,.set,.set,.set,.set] :=
     ((labelToken T E H K).at2 v4 v3).conj (((markerToken T E).at2 v5 v2).conj
       (((contentsRelation T E H K).at2 v4 v1).conj
         ((singleton v2 v0).conj (f.at2 v1 v0))))
   (((body.ex .class).ex .class).ex .set).ex .set
 
-private theorem onContentsMarker_correct (f : ClassTemplate N [.class,.class])
+theorem onContentsMarker_correct (f : ClassTemplate N [.class,.class])
     (q : N.Ordinal × U) (y : U) :
     (onContentsMarker T E H K f).holds
       (ClassTemplate.val2 N (s := .set) (t := .set) (E.encode q) y) ↔

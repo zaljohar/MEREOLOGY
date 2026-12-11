@@ -112,6 +112,13 @@ private theorem erase_correct (p : OpenFormula D n) (hp : p.bare = true)
         rw [he, assign_other _ _ _ _ hn, hw, extend_succ]
     simp only [erase, Formula.realize, eval, h]
 
+/-- Erase a bare open formula to numbered object-language syntax.
+In a context of length `n`, the last slot becomes variable zero. -/
+theorem bare_numbered {p : OpenFormula D n} (hp : p.bare = true) :
+    ∃ f : Formula, ∀ (v : Fin n → D) (w : Nat → D),
+      (∀ i, w (n - 1 - i.val) = v i) → (f.realize M w ↔ p.eval M v) :=
+  ⟨p.erase,fun v w h => erase_correct p hp v w h⟩
+
 def namingValuation (tag root y : D) : Fin 3 → D :=
   extend tag (extend root (extend y Fin.elim0))
 

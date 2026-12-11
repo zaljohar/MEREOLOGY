@@ -128,7 +128,7 @@ theorem reverse_core (K : AmbientClassOperations A) : Core M :=
 
 omit B
 
-private theorem root_label_unique (b : Label H) (hb : b.val.1 = O.zero) :
+theorem root_label_unique (b : Label H) (hb : b.val.1 = O.zero) :
     b = emptyLabel H O.zero := by
   have eq : b.val = (O.zero,b.val.2) := Prod.ext hb rfl
   have h := (H.admitted_root_iff _).mp (eq ▸ b.property)
@@ -144,7 +144,7 @@ private theorem contents_grade_one (b : Label H) (hb : b.val.1 = O.succ O.zero)
   have eq : b.val = (O.succ O.zero,b.val.2) := Prod.ext hb rfl
   exact H.admitted_first_successor (eq ▸ b.property) q hq
 
-private theorem aligned_grade_one (a b : Label H)
+theorem aligned_grade_one (a b : Label H)
     (ha : a.val.1 = O.succ O.zero) (hb : b.val.1 = O.succ O.zero)
     (hOcc : ((A.structureOf).Member (A.contents (emptyLabel H O.zero)) (A.contents a)) ↔
       ((A.structureOf).Member (A.contents (emptyLabel H O.zero)) (A.contents b))) : a = b := by
