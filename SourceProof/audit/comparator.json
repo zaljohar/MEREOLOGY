@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SourceChallenge",
+  "solution_module": "SourceSolution",
+  "theorem_names": ["SourceAudit.full"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,0 +1,655 @@
+--- a/Mereology/AmbientBisimulation.lean
++++ b/Mereology/AmbientBisimulation.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientRecursion
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/AmbientED.lean
++++ b/Mereology/AmbientED.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientFiniteSatisfaction
+ import Mereology.AmbientTreeNames
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientFiniteSatisfaction.lean
++++ b/Mereology/AmbientFiniteSatisfaction.lean
+@@ -1,5 +1,7 @@
+ import Mereology.PairedProgram
+ import Mereology.AmbientTreeIndices
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientFiniteTrees.lean
++++ b/Mereology/AmbientFiniteTrees.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientRecursion
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientFiniteTrees
+ 
+--- a/Mereology/AmbientInstructionRows.lean
++++ b/Mereology/AmbientInstructionRows.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientStageDecode
+ import Mereology.AmbientTreeTruthTable
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientPairs.lean
++++ b/Mereology/AmbientPairs.lean
+@@ -1,4 +1,6 @@
+ import Mereology.RepresentedCoding
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/AmbientProfileTrees.lean
++++ b/Mereology/AmbientProfileTrees.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTreeStageCodes
+ import Mereology.RepresentedProfiles
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientRecursion.lean
++++ b/Mereology/AmbientRecursion.lean
+@@ -1,4 +1,6 @@
+ import Mereology.KelleyMorse
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/AmbientStageDecode.lean
++++ b/Mereology/AmbientStageDecode.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTreeInterpretation
+ import Mereology.AmbientTupleSyntax
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientTransitive.lean
++++ b/Mereology/AmbientTransitive.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientRecursion
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/AmbientTreeAggregates.lean
++++ b/Mereology/AmbientTreeAggregates.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientFiniteTrees
+ import Mereology.PairedTheory
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientTreeAggregates
+ 
+--- a/Mereology/AmbientTreeBase.lean
++++ b/Mereology/AmbientTreeBase.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientTreeInterpretation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientTreeIndices.lean
++++ b/Mereology/AmbientTreeIndices.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTreeBase
+ import Mereology.AmbientTreeTuples
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/AmbientTreeInterpretation.lean
++++ b/Mereology/AmbientTreeInterpretation.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientProfileTrees
+ import Mereology.PairedClassInterpretation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientTreeNames.lean
++++ b/Mereology/AmbientTreeNames.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTreeBase
+ import Mereology.PairedTruth
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientProfileTrees
+ 
+--- a/Mereology/AmbientTreeStageCodes.lean
++++ b/Mereology/AmbientTreeStageCodes.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientTreeAggregates
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientTreeAggregates
+ 
+--- a/Mereology/AmbientTreeTruthTable.lean
++++ b/Mereology/AmbientTreeTruthTable.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTreeTuples
+ import Mereology.PairedTruth
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientTreeAggregates
+ 
+--- a/Mereology/AmbientTreeTuples.lean
++++ b/Mereology/AmbientTreeTuples.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientTreeAggregates
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientTreeAggregates
+ 
+--- a/Mereology/AmbientTupleSyntax.lean
++++ b/Mereology/AmbientTupleSyntax.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientTreeTuples
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.AmbientTreeAggregates
+ 
+--- a/Mereology/CanonicalLabelGraph.lean
++++ b/Mereology/CanonicalLabelGraph.lean
+@@ -1,5 +1,7 @@
+ import Mereology.MarkerGraphRealization
+ import Mereology.GradedValues
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/ClassOrderTypes.lean
++++ b/Mereology/ClassOrderTypes.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientPairs
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/ClassTemplates.lean
++++ b/Mereology/ClassTemplates.lean
+@@ -365,8 +365,13 @@
+   ⟨p.params,p.formula,p.values,fun _ _ => by simp [holds]⟩
+ 
+ theorem comprehension (T : TwoSortedSetAxioms N) (p : ClassTemplate N [.set]) :
+-    ∃ c, ∀ x, N.inClass x c ↔ p.holds (N.noParams.push (s := .set) x) :=
+-  by simpa [holds] using T.comprehension p.formula p.values
++    ∃ c, ∀ x, N.inClass x c ↔ p.holds (N.noParams.push (s := .set) x) := by
++  obtain ⟨c, hc⟩ := T.comprehension p.formula p.values
++  refine ⟨c, fun x => (hc x).trans ?_⟩
++  have h₁ := TwoSortedModel.Valuation.push_append (s := .set) N.noParams p.values x
++  have h₂ := congrArg (fun w : N.Valuation p.params => w.push (s := .set) x)
++    (TwoSortedModel.Valuation.nil_append p.values)
++  exact Iff.of_eq (congrArg (p.formula.holds N) (h₁.trans h₂).symm)
+ 
+ end ClassTemplate
+ end Mereology
+--- a/Mereology/GradedValues.lean
++++ b/Mereology/GradedValues.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTransitive
+ import Mereology.RepresentedProfiles
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/GraphFormulaTransfer.lean
++++ b/Mereology/GraphFormulaTransfer.lean
+@@ -1,5 +1,7 @@
+ import Mereology.SetFormulas
+ import Mereology.MarkerSyntax
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/GraphPairFormula.lean
++++ b/Mereology/GraphPairFormula.lean
+@@ -1,4 +1,6 @@
+ import Mereology.GraphFormulaTransfer
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/HODNaming.lean
++++ b/Mereology/HODNaming.lean
+@@ -1,5 +1,7 @@
+ import Mereology.GraphFormulaTransfer
+ import Mereology.HODReverseCore
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/HODReverseCore.lean
++++ b/Mereology/HODReverseCore.lean
+@@ -1,5 +1,7 @@
+ import Mereology.KelleyMorse
+ import Mereology.SetFormulas
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/HODReverseModel.lean
++++ b/Mereology/HODReverseModel.lean
+@@ -1,4 +1,6 @@
+ import Mereology.LabelReadback
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open LanguageStructure OrdinalStages
+--- a/Mereology/InterpretedReplacement.lean
++++ b/Mereology/InterpretedReplacement.lean
+@@ -12,6 +12,44 @@
+ 
+ set_option maxRecDepth 4096
+ set_option maxHeartbeats 3500000
++
++private def outputRelationSyntax (M : LanguageStructure D) (a e : D)
++    (name : OpenFormula D 4) (f : OpenFormula D 2) :
++    Defined M 4 (fun v => ∃ q s,
++      name.eval M (SchemaTemplates.four a e (v 0) q) ∧
++      name.eval M (SchemaTemplates.four (v 1) (v 2) (v 3) s) ∧
++      f.eval M (two q s)) := by open_formula
++
++private def outputBoundSyntax (M : LanguageStructure D) (graph : OpenFormula D 3)
++    (rel : OpenFormula D 4) (bounded : OpenFormula D 2) :
++    Defined M 2 (fun v => M.Empty (v 1) ∧ ∃ a e r,
++      graph.eval M (SchemaTemplates.three a e r) ∧
++      rel.eval M (SchemaTemplates.four (v 0) a e r) ∧
++      bounded.eval M (two a (v 1))) := by open_formula
++
++private def outputBoundAtSyntax (M : LanguageStructure D) (y : D) (bound : OpenFormula D 2) :
++    Defined M 1 (fun v => bound.eval M (two y (v 0))) := by open_formula
++
++private def outputMapSyntax (M : LanguageStructure D) (e x h t u : D)
++    (edge : OpenFormula D 3) (atomCode : OpenFormula D 6) (bound below : OpenFormula D 2) :
++    Defined M 2 (fun v => ∃ y,
++      edge.eval M (SchemaTemplates.three e x y) ∧
++      atomCode.eval M (SchemaTemplates.six h t u t y (v 0)) ∧
++      bound.eval M (two y (v 1)) ∧ ∀ k, bound.eval M (two y k) →
++        k ≠ v 1 → below.eval M (two (v 1) k)) := by open_formula
++
++private def outputCodeSyntax (M : LanguageStructure D) (e x l : D)
++    (edge : OpenFormula D 3) (name rel : OpenFormula D 4) (bounded : OpenFormula D 2) :
++    Defined M 1 (fun v => ∃ y a g r,
++      edge.eval M (SchemaTemplates.three e x y) ∧
++      name.eval M (SchemaTemplates.four a g r (v 0)) ∧
++      rel.eval M (SchemaTemplates.four y a g r) ∧ bounded.eval M (two a l)) := by open_formula
++
++private def replacementBoundedSyntax (M : LanguageStructure D) :
++    Defined M 2 (fun v => M.Bounded (v 0) (v 1)) := by open_formula
++
++private def replacementBelowSyntax (M : LanguageStructure D) :
++    Defined M 2 (fun v => M.Below (v 0) (v 1)) := by open_formula
+ 
+ /-- Replacement in the interpreted set sort for every two-sorted formula
+ defining a function modulo graph equivalence. -/
+@@ -33,36 +71,33 @@
+   let graph := SchemaTemplates.graph M d
+   let edge := SchemaTemplates.edge M
+   let atomCode := SchemaTemplates.atomCode M
+-  let readName (a g r q : D) := name.formula.eval M (SchemaTemplates.four a g r q)
+-  let readGraph (a g r : D) := graph.formula.eval M (SchemaTemplates.three a g r)
+-  let readEdge (y : D) := edge.formula.eval M (SchemaTemplates.three e x y)
+-  let f' (y b g r : D) :=
+-    ∃ q s, readName a e y q ∧ readName b g r s ∧ f.eval M (two q s)
+-  let bound (y l : D) :=
+-    M.Empty l ∧ ∃ a e r, readGraph a e r ∧ f' y a e r ∧ M.Bounded a l
++  let bounded := replacementBoundedSyntax M
++  let below := replacementBelowSyntax M
++  let rel := outputRelationSyntax M a e name.formula f
++  let bound := outputBoundSyntax M graph.formula rel.formula bounded.formula
++  have hrel (y b g r : D) :
++      rel.formula.eval M (SchemaTemplates.four y b g r) ↔ F y b g r := by
++    simp only [rel.correct, name.correct, F]
++    rfl
++  have hbound (y l : D) : bound.formula.eval M (two y l) ↔ OutputAt M d F y l := by
++    simp only [bound.correct, graph.correct, hrel, bounded.correct, OutputAt]
++    rfl
+   have hDefBound (y : D) : Definable₁ M (OutputAt M d F y) := by
+-    let quoted : Defined M 1 (fun args => bound y (args 0)) := by open_formula
+-    apply definable₁_congr (unary_instance d _ quoted)
++    let q := outputBoundAtSyntax M y bound.formula
++    apply definable₁_congr (unary_instance d _ q)
+     intro l
+-    simp only [bound, OutputAt, F, f', readName, readGraph, graph.correct, name.correct]
+-    rfl
++    exact hbound y l
+   have hDefMap (h t u : D) : Definable₂ M (ReplacementMap M d e x h t u F) := by
+-    let select (w l : D) :=
+-      ∃ y, readEdge y ∧ atomCode.formula.eval M (SchemaTemplates.six h t u t y w) ∧
+-        bound y l ∧ ∀ k, bound y k → k ≠ l → M.Below l k
+-    let quoted : Defined M 2 (fun args => select (args 0) (args 1)) := by open_formula
+-    apply definable₂_congr (binary_instance d _ quoted)
++    let q := outputMapSyntax M e x h t u edge.formula atomCode.formula bound.formula below.formula
++    apply definable₂_congr (binary_instance d _ q)
+     intro w l
+-    simp only [select, ReplacementMap, LeastOutputAt, bound, OutputAt, F, f',
+-      readName, readGraph, readEdge, name.correct, graph.correct, edge.correct, atomCode.correct]
++    simp only [ReplacementMap, LeastOutputAt, edge.correct, atomCode.correct, hbound, below.correct]
+     rfl
+   have hDefRange (l : D) : Definable₁ M (OutputCode M d e x l F) := by
+-    let select (q : D) := ∃ y b g r,
+-      readEdge y ∧ readName b g r q ∧ f' y b g r ∧ M.Bounded b l
+-    let quoted : Defined M 1 (fun args => select (args 0)) := by open_formula
+-    apply definable₁_congr (unary_instance d _ quoted)
+-    intro q
+-    simp only [select, OutputCode, F, f', readName, readEdge, name.correct, edge.correct]
++    let q := outputCodeSyntax M e x l edge.formula name.formula rel.formula bounded.formula
++    apply definable₁_congr (unary_instance d _ q)
++    intro z
++    simp only [OutputCode, edge.correct, name.correct, hrel, bounded.correct]
+     rfl
+   have hChild (y : D) (hy : M.Edge e x y) : M.Graph d a e y :=
+     ⟨(T.relation_carrier hX.1.2.2.1 hd hy).2,hX.1.2⟩
+--- a/Mereology/KelleyMorse.lean
++++ b/Mereology/KelleyMorse.lean
+@@ -1,4 +1,6 @@
+ import Mereology.ReverseGlobalChoice
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/KelleyMorseAxioms.lean
++++ b/Mereology/KelleyMorseAxioms.lean
+@@ -1,4 +1,6 @@
+ import Mereology.KelleyMorse
++set_option backward.isDefEq.respectTransparency false
++
+ 
+ namespace Mereology
+ 
+--- a/Mereology/LabelDecodeSpec.lean
++++ b/Mereology/LabelDecodeSpec.lean
+@@ -1,4 +1,6 @@
+ import Mereology.CanonicalLabelGraph
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open LanguageStructure OrdinalStages
+--- a/Mereology/LabelDecodeUniqueness.lean
++++ b/Mereology/LabelDecodeUniqueness.lean
+@@ -1,5 +1,7 @@
+ import Mereology.LabelDecodeSpec
+ import Mereology.MarkerSyntax
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open LanguageStructure OrdinalStages ClassTemplate
+--- a/Mereology/LabelReadback.lean
++++ b/Mereology/LabelReadback.lean
+@@ -1,6 +1,8 @@
+ import Mereology.LabelDecodeUniqueness
+ import Mereology.GraphPairFormula
+ import Mereology.HODNaming
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open LanguageStructure OrdinalStages
+--- a/Mereology/MarkerGraphDomain.lean
++++ b/Mereology/MarkerGraphDomain.lean
+@@ -1,4 +1,6 @@
+ import Mereology.OpenAmbient
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/MarkerGraphRealization.lean
++++ b/Mereology/MarkerGraphRealization.lean
+@@ -1,5 +1,7 @@
+ import Mereology.MarkerGraphSemantics
+ import Mereology.AmbientTransitive
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+@@ -239,7 +241,7 @@
+   obtain ⟨P,er,_,_,hv⟩ := graph_realization T E H K F core hd ht i hi
+   obtain ⟨q,hq⟩ := core.graph_name_exists hd P.correct.1
+   refine ⟨q,P,hq,i,er,?_⟩
+-  simpa only [F,i,enumerationIndex,G.value_index] using (hv i hi)
++  simpa only [F,i,enumerationIndex,G.value_index,MarkerPresentation.recursor] using (hv i hi)
+ 
+ def ordinalIndex (b : U) (ho : N.OrdinalSet b) : BaseIndex (N := N) b where
+   value i := i.val
+--- a/Mereology/MarkerGraphSemantics.lean
++++ b/Mereology/MarkerGraphSemantics.lean
+@@ -1,6 +1,8 @@
+ import Mereology.MarkerGraphValues
+ import Mereology.AmbientBisimulation
+ import Mereology.SetFormulas
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/MarkerGraphValues.lean
++++ b/Mereology/MarkerGraphValues.lean
+@@ -1,4 +1,6 @@
+ import Mereology.MarkerGraphDomain
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/MarkerSyntax.lean
++++ b/Mereology/MarkerSyntax.lean
+@@ -1,4 +1,6 @@
+ import Mereology.MarkerGraphValues
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open LanguageStructure
+--- a/Mereology/OpenAmbient.lean
++++ b/Mereology/OpenAmbient.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientTransitive
+ import Mereology.RepresentedProfiles
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/OrdinalPairing.lean
++++ b/Mereology/OrdinalPairing.lean
+@@ -1,4 +1,6 @@
+ import Mereology.ClassOrderTypes
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/PairedAxioms.lean
++++ b/Mereology/PairedAxioms.lean
+@@ -1,5 +1,7 @@
+ import Mereology.PairedSoundness
+ import Lean
++set_option backward.isDefEq.respectTransparency false
++
+ 
+ open Lean Meta Elab Tactic
+ 
+--- a/Mereology/PairedClassInterpretation.lean
++++ b/Mereology/PairedClassInterpretation.lean
+@@ -1,6 +1,8 @@
+ import Mereology.ReverseFormula
+ import Mereology.RepresentedCoding
+ import Mereology.PairedTheory
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/PairedExpansion.lean
++++ b/Mereology/PairedExpansion.lean
+@@ -1,5 +1,7 @@
+ import Mereology.PairedTranslation
+ import Mereology.Relations
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.Paired.Expansion
+ 
+--- a/Mereology/PairedProgram.lean
++++ b/Mereology/PairedProgram.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientInstructionRows
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.Paired
+ 
+--- a/Mereology/PairedSoundness.lean
++++ b/Mereology/PairedSoundness.lean
+@@ -1,5 +1,7 @@
+ import Mereology.AmbientED
+ import Mereology.SetFormulas
++set_option backward.isDefEq.respectTransparency false
++
+ 
+ namespace Mereology.Paired
+ 
+--- a/Mereology/PairedTheory.lean
++++ b/Mereology/PairedTheory.lean
+@@ -1,5 +1,7 @@
+ import Mereology.Names
+ import Mereology.Foundation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.Paired
+ 
+--- a/Mereology/PairedTranslation.lean
++++ b/Mereology/PairedTranslation.lean
+@@ -1,5 +1,7 @@
+ import Mereology.PairedTheory
+ import Mereology.OpenQuotation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.Paired
+ 
+--- a/Mereology/PairedTruth.lean
++++ b/Mereology/PairedTruth.lean
+@@ -1,5 +1,7 @@
+ import Mereology.PairedTheory
+ import Mereology.TagNames
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology.Paired
+ 
+--- a/Mereology/RepresentedCoding.lean
++++ b/Mereology/RepresentedCoding.lean
+@@ -1,4 +1,6 @@
+ import Mereology.ClassTemplates
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/RepresentedHistories.lean
++++ b/Mereology/RepresentedHistories.lean
+@@ -1,4 +1,6 @@
+ import Mereology.AmbientPairs
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ open OrdinalStages
+--- a/Mereology/RepresentedProfiles.lean
++++ b/Mereology/RepresentedProfiles.lean
+@@ -1,5 +1,7 @@
+ import Mereology.RepresentedHistories
+ import Mereology.ReverseFormula
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/ReverseFormula.lean
++++ b/Mereology/ReverseFormula.lean
+@@ -1,4 +1,6 @@
+ import Mereology.ClassTemplates
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/ReverseGlobalChoice.lean
++++ b/Mereology/ReverseGlobalChoice.lean
+@@ -1,5 +1,7 @@
+ import Mereology.OrdinalPairing
+ import Mereology.RepresentedProfiles
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/SetFormulas.lean
++++ b/Mereology/SetFormulas.lean
+@@ -1,4 +1,6 @@
+ import Mereology.MarkerGraphDomain
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace Mereology
+ 
+--- a/Mereology/TagNames.lean
++++ b/Mereology/TagNames.lean
+@@ -37,7 +37,10 @@
+   simp only [OpenTerm.lift,Fin.cases_succ]
+   cases e : s i with
+   | var _ => rfl
+-  | param _ => simpa only [e,bareTerm] using h i
++  | param _ =>
++    have hi := h i
++    rw [e] at hi
++    cases hi
+ 
+ theorem bare_subst {p : OpenFormula D n} (hp : p.bare = true)
+     (s : Fin n → OpenTerm D m) (hs : ∀ i, bareTerm (s i) = true) :

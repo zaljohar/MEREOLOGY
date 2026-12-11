@@ -1,0 +1,14 @@
+name = "MereologySourceProof"
+defaultTargets = ["SourceCompleteness"]
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation.git"
+rev = "1a233b4f9b1ca44146563c55fa36c5567dd9fab9"
+
+[[lean_lib]]
+name = "Mereology"
+srcDir = ".generated"
+
+[[lean_lib]]
+name = "SourceCompleteness"
