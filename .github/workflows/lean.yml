@@ -22,3 +22,13 @@ jobs:
 
       - name: Replay the proof with trust zero
         run: lake env lean --trust=0 Verification.lean
+
+      - name: Package verified sources
+        run: git archive --format=tar.gz --prefix=MEREOLOGY/ -o MEREOLOGY-source.tar.gz HEAD
+
+      - name: Upload verified sources
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: MEREOLOGY-verified-source
+          path: MEREOLOGY-source.tar.gz
+          if-no-files-found: error
