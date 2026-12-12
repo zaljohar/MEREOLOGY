@@ -317,6 +317,15 @@ private theorem encode_correct (p : OpenFormula D n) (M : LanguageStructure D) (
       exact (assign_other w _ i x hne).trans (hp i hi)
     simp only [encode, Formula.realize, eval, hq]
 
+/-- Numbered presentation of an open formula. The even coordinates
+(2(n-1-i)) are its arguments and the odd coordinates hold its parameters. -/
+theorem numbered {D : Type u} (p : OpenFormula D n) (M : LanguageStructure D) (d : D) :
+    ∃ f : Formula, ∃ params : Nat → D, ∀ (v : Fin n → D) (w : Nat → D),
+      (∀ i : Fin n, w (2 * (n - 1 - i.val)) = v i) →
+      (∀ i, i % 2 = 1 → w i = params i) → (f.realize M w ↔ p.eval M v) := by
+  exact ⟨(encode d p).formula,(encode d p).parameters,fun v w hv hp =>
+    encode_correct p M d v w hv hp⟩
+
 /-- A one-variable open formula induces an instance of the original
 numbered comprehension scheme. -/
 theorem definable₁ (p : OpenFormula D 1) (M : LanguageStructure D) (d : D) :

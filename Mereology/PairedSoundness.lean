@@ -147,13 +147,18 @@ def SyntacticallyConsistent (Ax : Formula → Prop) : Prop := ¬ Derives Ax [] .
 
 /-- A model supplies syntactic consistency for every first-order
 presentation whose axiom sentences it satisfies. -/
-theorem syntactic_consistency_of_model {D : Type u} (M : Structure D)
-    (h : Theory M) {Ax : Formula → Prop}
+theorem syntactic_consistency_of_nonempty_model {D : Type u} (M : Structure D)
+    (h : Nonempty D) {Ax : Formula → Prop}
     (hAx : ∀ f, Ax f → ∀ v, f.realize M v) : SyntacticallyConsistent Ax := by
-  obtain ⟨d⟩ := h.inhabited
+  obtain ⟨d⟩ := h
   intro hProof
   have hFalse := hProof.sound M hAx (fun _ => d) (by simp)
   exact hFalse rfl
+
+theorem syntactic_consistency_of_model {D : Type u} (M : Structure D)
+    (h : Theory M) {Ax : Formula → Prop}
+    (hAx : ∀ f, Ax f → ∀ v, f.realize M v) : SyntacticallyConsistent Ax :=
+  syntactic_consistency_of_nonempty_model M h.inhabited hAx
 
 end Mereology.Paired
 

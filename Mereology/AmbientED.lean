@@ -1,5 +1,6 @@
 import Mereology.AmbientFiniteSatisfaction
 import Mereology.AmbientTreeNames
+import Mereology.OperationalNames
 
 namespace Mereology.AmbientProfileTrees
 
@@ -199,6 +200,39 @@ theorem every_profile_bounded_name (B : CodedStages H) (hEnabled : S.enabled = t
     exact name_from_bare T E H A B ht hStage tag root htag hroot
       (privateTagFormula ((K).atStage (mark t)).toLanguageStructure).formula (by rfl)
       (fun Y => ((privateTagFormula ((K).atStage (mark t)).toLanguageStructure).correct _).trans (hName Y))
+
+/-- Convert a fixed operational name to the legacy ED certificate in this
+ambient construction, using its stage-code and finite-table theorems. -/
+theorem operational_name_to_ED (B : CodedStages H) (G : ReverseGlobalChoice.Enumeration (N := N))
+    {X : Aggregate T E H A} (hX : (K).toLanguageStructure.Labeled X)
+    (h : (K).OperationalName X) : (K).EmptyLabelDefinable X := by
+  obtain ⟨t,e,z,ht,he,hz,het,hzt,hstage,hn⟩ := h
+  obtain ⟨i,rfl⟩ := (type_iff_marker T E H A).mp ht
+  obtain ⟨j,ej⟩ := (type_iff_marker T E H A).mp he
+  obtain ⟨k,ek⟩ := (type_iff_marker T E H A).mp hz.1
+  let C := treeBase T E H A B
+  let ev : {Y // (K).Stage (mark i) Y} :=
+    ⟨e,Paired.BaseTheory.stage_of_atom ((C.stageAtom_type he).mpr het)⟩
+  let zv : {Y // (K).Stage (mark i) Y} :=
+    ⟨z,Paired.BaseTheory.stage_of_atom ((C.stageAtom_type hz.1).mpr hzt)⟩
+  have hk := (marker_below T E H A).mp (ek ▸ hzt)
+  have hi : T.ordinalFrame.lt T.ordinalFrame.zero i := by
+    rcases T.ordinalFrame.zero_min k with eq | lt
+    · exact eq ▸ hk
+    · exact T.ordinalFrame.trans lt hk
+  apply ED_of_bounded_name T E H A B G hX
+  let L := ((K).atStage (mark i)).toLanguageStructure
+  rcases hn with ⟨_,htype⟩ | ⟨_,hempty⟩ | ⟨_,hmem⟩ | htag
+  · exact name_from_bare T E H A B hi hstage ev zv ej ek (typeFormula L).formula (by rfl)
+      fun Y => ((typeFormula L).correct _).trans (C.typeFibre_iff.symm.trans (htype Y.val))
+  · exact name_from_bare T E H A B hi hstage ev zv ej ek (noMembersFormula L).formula (by rfl)
+      fun Y => ((noMembersFormula L).correct _).trans
+        ((and_congr C.typeFibre_iff.symm (not_congr C.occupied_iff.symm)).trans (hempty Y.val))
+  · exact name_from_bare T E H A B hi hstage ev zv ej ek (membersFormula L).formula (by rfl)
+      fun Y => ((membersFormula L).correct _).trans
+        ((and_congr C.typeFibre_iff.symm C.occupied_iff.symm).trans (hmem Y.val))
+  · exact name_from_bare T E H A B hi hstage ev zv ej ek (privateTagFormula L).formula (by rfl)
+      fun Y => ((privateTagFormula L).correct _).trans (C.tagRead_iff.symm.trans (htag Y.val))
 
 theorem full_tree_theory (B : CodedStages H) (G : ReverseGlobalChoice.Enumeration (N := N))
     (hEnabled : S.enabled = true) : Paired.Theory K where

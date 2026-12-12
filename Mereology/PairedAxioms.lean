@@ -339,6 +339,27 @@ elab "quote_paired_axiom" ed:("ed")? : tactic => withMainContext do
   unless (← getGoals).isEmpty do
     evalTactic (← `(tactic| exact Iff.rfl))
 
+/-- Quote a predicate with parameters in valuation slots 0, 2, … . -/
+elab "quote_paired_open " n:num : tactic => withMainContext do
+  let target ← (← getMainGoal).getType
+  let .lam _ ty body _ := target.getAppArgs.back!
+    | throwError "expected a subtype of paired formulas"
+  let code ← withLocalDeclD `f ty fun f =>
+    forallTelescope (body.instantiate1 f) fun xs p => do
+      let rhs ← normalizeED p.getAppArgs[1]!
+      let bound := (Array.range n.getNat).map fun i => mkApp xs[2]! (mkNatLit (2*i))
+      let code ← quoteAxiom true xs[0]! bound rhs.expr
+      pure (mkApp (mkConst ``QuoteCode.compile) code)
+  let syntaxCode ← Term.exprToSyntax code
+  evalTactic (← `(tactic| refine ⟨$syntaxCode, ?_⟩))
+  evalTactic (← `(tactic| intro D M v; rw [QuoteCode.correct]))
+  withMainContext do
+    let goal ← getMainGoal
+    let normalized ← normalizeED (← goal.getType).getAppArgs[1]!
+    let proof ← mkAppM ``iff_of_eq #[← mkEqSymm (← normalized.getProof)]
+    goal.assign proof
+    replaceMainGoal []
+
 universe u
 
 private def Quoted (P : ∀ {D : Type u}, Structure D → Prop) :=
@@ -517,37 +538,37 @@ private theorem Formula.realize_close {D : Type u} (M : Structure D) (f : Formul
 
 /-- The first-order axiom sentences of the paired theory. Schema parameters
 are universally closed after capture-free substitution into each template. -/
-inductive Axiom : Formula → Prop
-  | partRefl : Axiom ((Mereology.Paired.partRefl.{0}).val.close)
-  | partAntisymm : Axiom ((Mereology.Paired.partAntisymm.{0}).val.close)
-  | partTrans : Axiom ((Mereology.Paired.partTrans.{0}).val.close)
-  | supplementation : Axiom ((Mereology.Paired.supplementation.{0}).val.close)
-  | atomicity : Axiom ((Mereology.Paired.atomicity.{0}).val.close)
-  | labelIdentity : Axiom ((Mereology.Paired.labelIdentity.{0}).val.close)
-  | atomicLabels : Axiom ((Mereology.Paired.atomicLabels.{0}).val.close)
-  | uniqueEmpty : Axiom ((Mereology.Paired.uniqueEmpty.{0}).val.close)
-  | rawIrreflexive : Axiom ((Mereology.Paired.rawIrreflexive.{0}).val.close)
-  | foundation : Axiom ((Mereology.Paired.foundation.{0}).val.close)
-  | infinity : Axiom ((Mereology.Paired.infinity.{0}).val.close)
-  | restriction : Axiom ((Mereology.Paired.restriction.{0}).val.close)
-  | pairFunctional : Axiom ((Mereology.Paired.pairFunctional.{0}).val.close)
-  | pairIdentity : Axiom ((Mereology.Paired.pairIdentity.{0}).val.close)
-  | pairAtomicity : Axiom ((Mereology.Paired.pairAtomicity.{0}).val.close)
-  | pairExclusion : Axiom ((Mereology.Paired.pairExclusion.{0}).val.close)
-  | pairTotality : Axiom ((Mereology.Paired.pairTotality.{0}).val.close)
-  | emptyLabelDefinability : Axiom ((Mereology.Paired.emptyLabelDefinability.{0}).val.close)
-  | atomicComprehension (f : Formula) : Axiom ((Mereology.Paired.atomicComprehension.{0} f).val.close)
-  | successor (f : Formula) : Axiom ((Mereology.Paired.successor.{0} f).val.close)
-  | limit (f : Formula) : Axiom ((Mereology.Paired.limit.{0} f).val.close)
-  | size (f : Formula) : Axiom ((Mereology.Paired.size.{0} f).val.close)
+inductive BaseAxiom : Formula → Prop
+  | partRefl : BaseAxiom ((Mereology.Paired.partRefl.{0}).val.close)
+  | partAntisymm : BaseAxiom ((Mereology.Paired.partAntisymm.{0}).val.close)
+  | partTrans : BaseAxiom ((Mereology.Paired.partTrans.{0}).val.close)
+  | supplementation : BaseAxiom ((Mereology.Paired.supplementation.{0}).val.close)
+  | atomicity : BaseAxiom ((Mereology.Paired.atomicity.{0}).val.close)
+  | labelIdentity : BaseAxiom ((Mereology.Paired.labelIdentity.{0}).val.close)
+  | atomicLabels : BaseAxiom ((Mereology.Paired.atomicLabels.{0}).val.close)
+  | uniqueEmpty : BaseAxiom ((Mereology.Paired.uniqueEmpty.{0}).val.close)
+  | rawIrreflexive : BaseAxiom ((Mereology.Paired.rawIrreflexive.{0}).val.close)
+  | foundation : BaseAxiom ((Mereology.Paired.foundation.{0}).val.close)
+  | infinity : BaseAxiom ((Mereology.Paired.infinity.{0}).val.close)
+  | restriction : BaseAxiom ((Mereology.Paired.restriction.{0}).val.close)
+  | pairFunctional : BaseAxiom ((Mereology.Paired.pairFunctional.{0}).val.close)
+  | pairIdentity : BaseAxiom ((Mereology.Paired.pairIdentity.{0}).val.close)
+  | pairAtomicity : BaseAxiom ((Mereology.Paired.pairAtomicity.{0}).val.close)
+  | pairExclusion : BaseAxiom ((Mereology.Paired.pairExclusion.{0}).val.close)
+  | pairTotality : BaseAxiom ((Mereology.Paired.pairTotality.{0}).val.close)
+  | atomicComprehension (f : Formula) : BaseAxiom ((Mereology.Paired.atomicComprehension.{0} f).val.close)
+  | successor (f : Formula) : BaseAxiom ((Mereology.Paired.successor.{0} f).val.close)
+  | limit (f : Formula) : BaseAxiom ((Mereology.Paired.limit.{0} f).val.close)
+  | size (f : Formula) : BaseAxiom ((Mereology.Paired.size.{0} f).val.close)
 
-theorem Axiom.closed {p : Formula} (h : Axiom p) (i : Nat) : ¬ p.Free i := by
+
+theorem BaseAxiom.closed {p : Formula} (h : BaseAxiom p) (i : Nat) : ¬ p.Free i := by
   cases h <;> exact Formula.close_closed _ _
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 12000000 in
-theorem Theory.realize_axiom {D : Type u} {M : Structure D} (T : Theory M)
-    {p : Formula} (h : Axiom p) (v : Nat → D) : p.realize M v := by
+theorem BaseTheory.realize_base_axiom {D : Type u} {M : Structure D} (T : BaseTheory M)
+    {p : Formula} (h : BaseAxiom p) (v : Nat → D) : p.realize M v := by
   cases h with
   | partRefl =>
     exact (Formula.realize_close M (Mereology.Paired.partRefl.{u}).val).mpr
@@ -600,9 +621,6 @@ theorem Theory.realize_axiom {D : Type u} {M : Structure D} (T : Theory M)
   | pairTotality =>
     exact (Formula.realize_close M (Mereology.Paired.pairTotality.{u}).val).mpr
       (fun w => (Mereology.Paired.pairTotality.{u}).property D M w |>.mpr (@T.pairTotality)) v
-  | emptyLabelDefinability =>
-    exact (Formula.realize_close M (Mereology.Paired.emptyLabelDefinability.{u}).val).mpr
-      (fun w => (Mereology.Paired.emptyLabelDefinability.{u}).property D M w |>.mpr (@T.emptyLabelDefinability)) v
   | atomicComprehension f =>
     exact (Formula.realize_close M (Mereology.Paired.atomicComprehension.{u} f).val).mpr
       (fun w => (Mereology.Paired.atomicComprehension.{u} f).property D M w |>.mpr (T.atomicComprehension f (w ∘ slot))) v
@@ -616,6 +634,63 @@ theorem Theory.realize_axiom {D : Type u} {M : Structure D} (T : Theory M)
     exact (Formula.realize_close M (Mereology.Paired.size.{u} f).val).mpr
       (fun w => (Mereology.Paired.size.{u} f).property D M w |>.mpr (T.size f (w ∘ slot))) v
 
+
+inductive Axiom : Formula → Prop
+  | partRefl : Axiom ((Mereology.Paired.partRefl.{0}).val.close)
+  | partAntisymm : Axiom ((Mereology.Paired.partAntisymm.{0}).val.close)
+  | partTrans : Axiom ((Mereology.Paired.partTrans.{0}).val.close)
+  | supplementation : Axiom ((Mereology.Paired.supplementation.{0}).val.close)
+  | atomicity : Axiom ((Mereology.Paired.atomicity.{0}).val.close)
+  | labelIdentity : Axiom ((Mereology.Paired.labelIdentity.{0}).val.close)
+  | atomicLabels : Axiom ((Mereology.Paired.atomicLabels.{0}).val.close)
+  | uniqueEmpty : Axiom ((Mereology.Paired.uniqueEmpty.{0}).val.close)
+  | rawIrreflexive : Axiom ((Mereology.Paired.rawIrreflexive.{0}).val.close)
+  | foundation : Axiom ((Mereology.Paired.foundation.{0}).val.close)
+  | infinity : Axiom ((Mereology.Paired.infinity.{0}).val.close)
+  | restriction : Axiom ((Mereology.Paired.restriction.{0}).val.close)
+  | pairFunctional : Axiom ((Mereology.Paired.pairFunctional.{0}).val.close)
+  | pairIdentity : Axiom ((Mereology.Paired.pairIdentity.{0}).val.close)
+  | pairAtomicity : Axiom ((Mereology.Paired.pairAtomicity.{0}).val.close)
+  | pairExclusion : Axiom ((Mereology.Paired.pairExclusion.{0}).val.close)
+  | pairTotality : Axiom ((Mereology.Paired.pairTotality.{0}).val.close)
+  | emptyLabelDefinability : Axiom ((Mereology.Paired.emptyLabelDefinability.{0}).val.close)
+  | atomicComprehension (f : Formula) : Axiom ((Mereology.Paired.atomicComprehension.{0} f).val.close)
+  | successor (f : Formula) : Axiom ((Mereology.Paired.successor.{0} f).val.close)
+  | limit (f : Formula) : Axiom ((Mereology.Paired.limit.{0} f).val.close)
+  | size (f : Formula) : Axiom ((Mereology.Paired.size.{0} f).val.close)
+
+theorem Axiom.closed {p : Formula} (h : Axiom p) (i : Nat) : ¬ p.Free i := by
+  cases h <;> exact Formula.close_closed _ _
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 12000000 in
+theorem Theory.realize_axiom {D : Type u} {M : Structure D} (T : Theory M)
+    {p : Formula} (h : Axiom p) (v : Nat → D) : p.realize M v := by
+  cases h with
+  | partRefl => exact T.toBaseTheory.realize_base_axiom (.partRefl) v
+  | partAntisymm => exact T.toBaseTheory.realize_base_axiom (.partAntisymm) v
+  | partTrans => exact T.toBaseTheory.realize_base_axiom (.partTrans) v
+  | supplementation => exact T.toBaseTheory.realize_base_axiom (.supplementation) v
+  | atomicity => exact T.toBaseTheory.realize_base_axiom (.atomicity) v
+  | labelIdentity => exact T.toBaseTheory.realize_base_axiom (.labelIdentity) v
+  | atomicLabels => exact T.toBaseTheory.realize_base_axiom (.atomicLabels) v
+  | uniqueEmpty => exact T.toBaseTheory.realize_base_axiom (.uniqueEmpty) v
+  | rawIrreflexive => exact T.toBaseTheory.realize_base_axiom (.rawIrreflexive) v
+  | foundation => exact T.toBaseTheory.realize_base_axiom (.foundation) v
+  | infinity => exact T.toBaseTheory.realize_base_axiom (.infinity) v
+  | restriction => exact T.toBaseTheory.realize_base_axiom (.restriction) v
+  | pairFunctional => exact T.toBaseTheory.realize_base_axiom (.pairFunctional) v
+  | pairIdentity => exact T.toBaseTheory.realize_base_axiom (.pairIdentity) v
+  | pairAtomicity => exact T.toBaseTheory.realize_base_axiom (.pairAtomicity) v
+  | pairExclusion => exact T.toBaseTheory.realize_base_axiom (.pairExclusion) v
+  | pairTotality => exact T.toBaseTheory.realize_base_axiom (.pairTotality) v
+  | atomicComprehension f => exact T.toBaseTheory.realize_base_axiom (.atomicComprehension f) v
+  | successor f => exact T.toBaseTheory.realize_base_axiom (.successor f) v
+  | limit f => exact T.toBaseTheory.realize_base_axiom (.limit f) v
+  | size f => exact T.toBaseTheory.realize_base_axiom (.size f) v
+  | emptyLabelDefinability =>
+    exact (Formula.realize_close M (Mereology.Paired.emptyLabelDefinability.{u}).val).mpr
+      (fun w => (Mereology.Paired.emptyLabelDefinability.{u}).property D M w |>.mpr (@T.emptyLabelDefinability)) v
 end Mereology.Paired
 
 namespace Mereology.KelleyMorse
