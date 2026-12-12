@@ -157,7 +157,7 @@ private def noMembersFormula {D : Type u} (M : LanguageStructure D) :
 private def privateTagFormula {D : Type u} (M : LanguageStructure D) :
     Defined M 3 (fun v => M.NamedAtTag (v 0) (v 1) (v 2)) := by open_formula
 
-theorem every_profile_bounded_name (B : CodedStages H) (hEnabled : S.enabled = true)
+theorem every_profile_bounded_name (B : CodedStages H) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true)
     (a : Label H) : BoundedName T E H A (setOf T E H A a) := by
   let C := treeBase T E H A B
   let z := T.ordinalFrame.zero
@@ -193,7 +193,7 @@ theorem every_profile_bounded_name (B : CodedStages H) (hEnabled : S.enabled = t
             have h2 : OpenFormula.namingValuation e e Y 2 = Y := rfl
             simpa [h0,h2] using hName Y))
   · obtain ⟨t,ht,tag,root,htag,hroot,hName⟩ :=
-      bounded_private_tag_name T E H A B a ⟨hEnabled,h⟩
+      bounded_private_tag_name T E H A B hSucc a ⟨hEnabled,h⟩
     have hb := (bounded_type_of_stage_marker T E H A B (htag ▸ tag.property)).2
     have hBelow := T.ordinalFrame.trans (S.above a.val) ((marker_below T E H A).mp hb)
     have hStage := (C.stage_set_iff (typed_set T E H A a)).mpr ((marker_below T E H A).mpr hBelow)
@@ -235,12 +235,12 @@ theorem operational_name_to_ED (B : CodedStages H) (G : ReverseGlobalChoice.Enum
       fun Y => ((privateTagFormula L).correct _).trans (C.tagRead_iff.symm.trans (htag Y.val))
 
 theorem full_tree_theory (B : CodedStages H) (G : ReverseGlobalChoice.Enumeration (N := N))
-    (hEnabled : S.enabled = true) : Paired.Theory K where
+    (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) : Paired.Theory K where
   toBaseTheory := treeBase T E H A B
   emptyLabelDefinability := by
     intro X hX
     obtain ⟨a,rfl⟩ := labeled_eq_set T E H A hX
-    exact ED_of_bounded_name T E H A B G hX (every_profile_bounded_name T E H A B hEnabled a)
+    exact ED_of_bounded_name T E H A B G hX (every_profile_bounded_name T E H A B hSucc hEnabled a)
 
 end Mereology.AmbientProfileTrees
 
@@ -264,6 +264,6 @@ theorem finite_tree_full (T : KelleyMorse N) (hGC : N.GlobalChoice) :
   obtain ⟨a,ha⟩ := RepresentedHistories.admittedClass C E S
   let A : RepresentedProfiles.Admission C E H := ⟨a,ha⟩
   let B := (E.historyEncoding C).codedStages C S.scheme (RepresentedHistories.classRepresentations C E S)
-  exact ⟨_,_,AmbientProfileTrees.full_tree_theory C E H A B G rfl⟩
+  exact ⟨_,_,AmbientProfileTrees.full_tree_theory C E H A B G (ReverseGlobalChoice.tags_successor C G) rfl⟩
 
 end Mereology.KelleyMorse

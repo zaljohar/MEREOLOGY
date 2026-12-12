@@ -195,7 +195,7 @@ private theorem mixed_iff (b : Label H) :
     exact hne (Sum.inl.inj (A.single_injective eq :
       (Sum.inl a.val.1 : I ⊕ Label H) = Sum.inl c.val.1))
 
-theorem names (hEnabled : S.enabled = true) (x : D) (hx : (A.structureOf).Labeled x) : PureEmptyNamed M x := by
+theorem names (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) (x : D) (hx : (A.structureOf).Labeled x) : PureEmptyNamed M x := by
   classical
   obtain ⟨q,b,_,rfl⟩ := hx
   let a₀ := emptyLabel H O.zero
@@ -237,7 +237,7 @@ theorem names (hEnabled : S.enabled = true) (x : D) (hx : (A.structureOf).Labele
     · intro u hu hmix
       obtain ⟨a,rfl,ha⟩ := A.typed_iff.mp hu
       obtain ⟨q,r,hq,hr,hne⟩ := (mixed_iff A a).mp hmix
-      have e := H.tag_stage_mixed a.property ha ⟨q.val,r.val,hq,hr,hne⟩
+      have e := H.tag_stage_mixed hSucc a.property ha ⟨q.val,r.val,hq,hr,hne⟩
       exact congrArg A.contents (Subtype.ext (Prod.ext ha e) : a = c)
     · exact A.typed_iff.mpr ⟨a₀,rfl,rfl⟩
     · exact fun _ => root_aggregate_unique A
@@ -256,9 +256,9 @@ include B
 /-- The coded ordinal recursion gives a model of the core and of the
 empty-marker naming axiom, in a represented ambient class domain
 satisfying the displayed set and class operations. -/
-theorem reverse_full_model (K : AmbientClassOperations A) (hEnabled : S.enabled = true) :
+theorem reverse_full_model (K : AmbientClassOperations A) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) :
     Nonempty (FullTheory M) :=
-  satisfaction_expansion (reverse_core A B K) (names A hEnabled)
+  satisfaction_expansion (reverse_core A B K) (names A hSucc hEnabled)
 
 omit B in
 /-- Reverse model using set-coded initial histories and represented
@@ -267,8 +267,8 @@ is used by this endpoint. -/
 theorem reverse_full_model_from_histories (G : HistoryAlgebra C)
     (P : G.HistoryPrinciples S)
     (B : ProfileAggregates (profileFrame (G.hierarchy S P)) D)
-    (K : AmbientClassOperations B) (hEnabled : S.enabled = true) : Nonempty (FullTheory B.structureOf) :=
-  reverse_full_model B (G.codedStages S P) K hEnabled
+    (K : AmbientClassOperations B) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) : Nonempty (FullTheory B.structureOf) :=
+  reverse_full_model B (G.codedStages S P) K hSucc hEnabled
 
 end OrdinalStages
 end Mereology

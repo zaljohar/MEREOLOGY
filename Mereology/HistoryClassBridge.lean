@@ -141,8 +141,8 @@ theorem reverse_full_model_of_classes
     (hcode : ∀ q p, C.mem q p ↔ N.mem (code q) p)
     (R : ProfileAggregates (profileFrame (A.hierarchy S
       (A.principles_of_classes S V T E code hcode))) D)
-    (K : AmbientClassOperations R) (hEnabled : S.enabled = true) : Nonempty (FullTheory R.structureOf) :=
-  reverse_full_model_from_histories A (A.principles_of_classes S V T E code hcode) R K hEnabled
+    (K : AmbientClassOperations R) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) : Nonempty (FullTheory R.structureOf) :=
+  reverse_full_model_from_histories A (A.principles_of_classes S V T E code hcode) R K hSucc hEnabled
 
 end HistoryAlgebra
 end Mereology

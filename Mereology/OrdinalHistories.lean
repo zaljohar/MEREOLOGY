@@ -43,7 +43,8 @@ noncomputable def output (i : I) (history : U) : U := by
   exact if i = O.zero then C.single C.root
     else if h : ∃ j, i = O.succ j then
       A.toStageSetAlgebra.tagged S i (A.imageBefore i history) (A.gradePower i (A.imageAt h.choose history))
-    else A.insert (i,C.empty) (A.filterCofinal i (A.gradePower i (A.imageBefore i history)))
+    else A.toStageSetAlgebra.tagged S i (A.imageBefore i history)
+      (A.insert (i,C.empty) (A.filterCofinal i (A.gradePower i (A.imageBefore i history))))
 
 theorem output_congr {i : I} {h k : U}
     (agree : ∀ j, O.lt j i → ∀ p, C.mem (j,p) h ↔ C.mem (j,p) k) :
@@ -223,9 +224,11 @@ theorem output_grade {i : I} {h : U} {q : PotentialLabel I U}
     · rcases (A.toStageSetAlgebra.mem_tagged S).mp hq with hb | ⟨_,_,_,_,e⟩
       · exact (A.mem_gradePower _ _ q).mp hb |>.1
       · exact congrArg Prod.fst e
-    · rcases (A.mem_insert _ _ _).mp hq with e | hc
+    · rcases (A.toStageSetAlgebra.mem_tagged S).mp hq with hb | ⟨_,_,_,_,e⟩
+      · rcases (A.mem_insert _ _ _).mp hb with e | hc
+        · exact congrArg Prod.fst e
+        · exact (A.mem_gradePower _ _ q).mp ((A.mem_filterCofinal _ _ _).mp hc).1 |>.1
       · exact congrArg Prod.fst e
-      · exact (A.mem_gradePower _ _ q).mp ((A.mem_filterCofinal _ _ _).mp hc).1 |>.1
 
 private theorem imageAt_correct {i j : I} (hj : O.Through j i) (q : PotentialLabel I U) :
     C.mem q (A.imageAt j (A.historyAt S P i)) ↔ C.mem q (A.levels S P j) := by
@@ -292,18 +295,18 @@ private theorem output_rule (i : I) (p h : U) (live : PotentialLabel I U → Pro
         · exact (O.succ_not_limit j (ej ▸ hl)).elim
     · rename_i hs
       have hl : O.IsLimit i := ((O.zero_or_succ_or_limit i).resolve_left hz).resolve_left hs
-      rw [A.mem_insert,A.mem_filterCofinal,A.mem_gradePower]
+      rw [A.toStageSetAlgebra.mem_tagged,A.mem_insert,A.mem_filterCofinal,A.mem_gradePower]
       constructor
-      · rintro (ep | ⟨⟨_,hm⟩,hc⟩)
+      · rintro ((ep | ⟨⟨_,hm⟩,hc⟩) | ⟨q,hq,hb,et,eq⟩)
         · exact Or.inr (Or.inr (Or.inr ⟨hl,Or.inl (congrArg Prod.snd ep)⟩))
         · exact Or.inr (Or.inr (Or.inr ⟨hl,Or.inr ⟨fun q hq => (before q).mp (hm q hq),hc⟩⟩))
-      · rintro (⟨e,_⟩ | ⟨j,e,_⟩ | ⟨q,_,_,e,_⟩ | ⟨_,ep | ⟨hm,hc⟩⟩)
+        · exact Or.inr (Or.inr (Or.inl ⟨q,hq,(before q).mp hb,et,congrArg Prod.snd eq⟩))
+      · rintro (⟨e,_⟩ | ⟨j,e,_⟩ | ⟨q,hq,hb,et,ep⟩ | ⟨_,ep | ⟨hm,hc⟩⟩)
         · exact (hz e).elim
         · exact (hs ⟨j,e⟩).elim
-        · obtain ⟨j,ej⟩ := S.successor q
-          exact (hs ⟨j,e.trans ej⟩).elim
-        · exact Or.inl (Prod.ext rfl ep)
-        · exact Or.inr ⟨⟨rfl,fun q hq => (before q).mpr (hm q hq)⟩,hc⟩
+        · exact Or.inr ⟨q,hq,(before q).mpr hb,et,Prod.ext rfl ep⟩
+        · exact Or.inl (Or.inl (Prod.ext rfl ep))
+        · exact Or.inl (Or.inr ⟨⟨rfl,fun q hq => (before q).mpr (hm q hq)⟩,hc⟩)
 
 /-- The represented-history proof supplies the defining equation of the
 ordinal hierarchy. It does not use an external well-foundedness proof. -/

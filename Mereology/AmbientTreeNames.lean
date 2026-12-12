@@ -50,7 +50,7 @@ private theorem root_unique {X : Aggregate T E H A}
 
 /-- For every profile with a private tag, the original naming test
 identifies it uniquely in an actual bounded finite-tree stage. -/
-theorem bounded_private_tag_name (B : CodedStages H) (a : Label H) (ha : S.Eligible a.val) :
+theorem bounded_private_tag_name (B : CodedStages H) (hSucc : S.SuccessorTags) (a : Label H) (ha : S.Eligible a.val) :
     ∃ t : N.Ordinal, T.ordinalFrame.lt T.ordinalFrame.zero t ∧
       ∃ tag root : {Y // (K).Stage (mark t) Y},
         tag.val = mark (S.tag a.val) ∧ root.val = mark T.ordinalFrame.zero ∧
@@ -77,7 +77,7 @@ theorem bounded_private_tag_name (B : CodedStages H) (a : Label H) (ha : S.Eligi
     obtain ⟨b,rfl,hb⟩ := (typed_set_iff T E H A).mp hY
     have hg : b.val.1 = S.tag a.val := marker_injective T E H A hb.symm
     obtain ⟨p,q,hp,hq,hne⟩ := (mixed_iff T E H A).mp hm
-    have ep := H.tag_stage_mixed b.property hg ⟨p.val,q.val,hp,hq,hne⟩
+    have ep := H.tag_stage_mixed hSucc b.property hg ⟨p.val,q.val,hp,hq,hne⟩
     exact congrArg (setOf T E H A) (Subtype.ext (Prod.ext hg ep) : b = c)
   have hmemberRoot : LanguageStructure.Member L (setOf T E H A root) (setOf T E H A c) :=
     (member_of_set T E H A).mpr (((E.historyEncoding T).payloadCodes T).mem_pair .. |>.mpr (Or.inl rfl))

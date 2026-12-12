@@ -421,6 +421,152 @@ theorem surjective (i : N.Ordinal) : ∃ a b, pair T a b = i := by
     have ep := T.orderedPair_unique hkey.1 (T.orderedPair_spec a.val b.val)
     exact ⟨a,b,(order T).type_unique T (pair_type T a b) (ep ▸ ht)⟩
 
+private theorem maximum_eq_left {a b : N.Ordinal} (h : LE b a) : maximum a b = a :=
+  if_neg (h.elim (fun e => e ▸ T.ordinalFrame.irrefl _) T.ordinalFrame.asymm)
+
+private theorem maximum_zero_left (a : N.Ordinal) : maximum T.ordinalFrame.zero a = a := by
+  rcases maximum_choices T T.ordinalFrame.zero a with h | h
+  · exact h.2
+  · exact h.2.trans ((h.1.resolve_right (T.ordinalFrame.zero_least a)).symm)
+
+private theorem pair_zero_left_mono {a b : N.Ordinal} (h : LT a b) :
+    LT (pair T T.ordinalFrame.zero a) (pair T T.ordinalFrame.zero b) := by
+  let z := T.ordinalFrame.zero
+  apply (order T).type_increasing T _ (pair_type T z a) (pair_type T z b)
+  exact ⟨a,z,a,b,z,b,⟨T.orderedPair_spec _ _,(maximum_zero_left T a).symm⟩,
+    ⟨T.orderedPair_spec _ _,(maximum_zero_left T b).symm⟩,Or.inl h⟩
+
+private theorem pair_zero_left_bound (a : N.Ordinal) : LE a (pair T T.ordinalFrame.zero a) := by
+  classical
+  let z := T.ordinalFrame.zero
+  let f : ClassTemplate N [.set] :=
+    ((((graph T).at3 v1 v2 v0).conj (ltSpec v0 v2)).ex .set).fix (s := .set) z.val
+  obtain ⟨c,hc⟩ := ClassTemplate.comprehension T f
+  have h (i : N.Ordinal) : N.inClass i.val c ↔ LT (pair T z i) i := by
+    rw [hc]
+    simp only [f,ClassTemplate.holds_fix,ClassTemplate.holds_ex,ClassTemplate.holds_conj,
+      ClassTemplate.holds_at3,holds_ltSpec,TwoSortedModel.Valuation.push,TwoSortedModel.domain]
+    constructor
+    · rintro ⟨x,hx,hxi⟩
+      obtain ⟨j,k,ej,ek,ex⟩ := (graph_correct T z.val i.val x).mp hx
+      rw [← (Subtype.ext ej : z = j),← (Subtype.ext ek : i = k)] at ex
+      change N.mem (pair T z i).val i.val
+      rw [← ex]
+      exact hxi
+    · intro hi
+      exact ⟨(pair T z i).val,(graph_correct T _ _ _).mpr ⟨z,i,rfl,rfl,rfl⟩,hi⟩
+  rcases T.ordinalFrame.trichotomy a (pair T z a) with hl | he | hn
+  · exact Or.inr hl
+  · exact Or.inl he
+  · obtain ⟨i,hi,hm⟩ := T.ordinalPresentation.predicate_least T (p := fun i => LT (pair T z i) i)
+      ⟨a,hn⟩ ⟨c,h⟩
+    have earlier := pair_zero_left_mono T hi
+    exact (T.mem_asymm hi (hm _ earlier (fun e => T.mem_irrefl _ (e ▸ hi)))).elim
+
+/-- The rank of an ordered pair also bounds its second coordinate. -/
+theorem right_bound (a b : N.Ordinal) : LE b (pair T a b) := by
+  let z := T.ordinalFrame.zero
+  apply trans_le (pair_zero_left_bound T b)
+  rcases T.ordinalFrame.zero_min a with ha | ha
+  · exact Or.inl (ha ▸ rfl)
+  · have h : less (N := N) (T.orderedPair z.val b.val) (T.orderedPair a.val b.val) := by
+      refine ⟨b,z,b,maximum a b,a,b,⟨T.orderedPair_spec _ _,(maximum_zero_left T b).symm⟩,
+        key_orderedPair T a b,?_⟩
+      rcases (le_max T a b).2 with e | e
+      · exact Or.inr ⟨e,Or.inl ha⟩
+      · exact Or.inl e
+    exact Or.inr ((order T).type_increasing T h (pair_type T z b) (pair_type T a b))
+
+private theorem pair_with_limit {k w : N.Ordinal} (hkw : LT w k)
+    (hw : T.ordinalFrame.IsLimit w) : T.ordinalFrame.IsLimit (pair T k w) := by
+  let z := T.ordinalFrame.zero
+  have hzw : LT z w := by
+    rcases T.ordinalFrame.zero_min w with e | h
+    · exact (T.ordinalFrame.limit_not_zero hw e).elim
+    · exact h
+  have earlier (v : N.Ordinal) (hv : LT v w) : LT (pair T k v) (pair T k w) := by
+    apply (order T).type_increasing T _ (pair_type T k v) (pair_type T k w)
+    exact ⟨k,k,v,k,k,w,⟨T.orderedPair_spec _ _,
+      (maximum_eq_left T (Or.inr (T.ordinalFrame.trans hv hkw))).symm⟩,
+      ⟨T.orderedPair_spec _ _,(maximum_eq_left T (Or.inr hkw)).symm⟩,
+      Or.inr ⟨rfl,Or.inr ⟨rfl,hv⟩⟩⟩
+  refine ⟨⟨pair T k z,earlier z hzw⟩,?_⟩
+  intro i hi
+  obtain ⟨p,hp,ht⟩ := (order T).type_initial (pair_type T k w) hi
+  obtain ⟨m,a,b,n,c,d,hp',hs,hl⟩ := hp
+  have target : key (T.orderedPair k.val w.val) k k w :=
+    ⟨T.orderedPair_spec _ _,(maximum_eq_left T (Or.inr hkw)).symm⟩
+  obtain ⟨en,ec,ed⟩ := key_unique T hs target
+  rw [en,ec,ed] at hl
+  have ep := T.orderedPair_unique hp'.1 (T.orderedPair_spec a.val b.val)
+  have ei := (order T).type_unique T (ep ▸ ht) (pair_type T a b)
+  have row (v : N.Ordinal) (hv : LE v k) :
+      key (T.orderedPair k.val v.val) k k v :=
+    ⟨T.orderedPair_spec _ _,(maximum_eq_left T hv).symm⟩
+  have intermediate (v : N.Ordinal) (hv : LT v w) (hle : lex m a b k k v) :
+      LT i (pair T k v) ∧ LT (pair T k v) (pair T k w) := by
+    have hh : less (N := N) (T.orderedPair a.val b.val) (T.orderedPair k.val v.val) :=
+      ⟨m,a,b,k,k,v,ep ▸ hp',row v (Or.inr (T.ordinalFrame.trans hv hkw)),hle⟩
+    exact ⟨ei.symm ▸ (order T).type_increasing T hh (pair_type T a b) (pair_type T k v),
+      earlier v hv⟩
+  rcases hl with h | ⟨em,h | ⟨ea,h⟩⟩
+  · exact ⟨pair T k z,intermediate z hzw (Or.inl h)⟩
+  · exact ⟨pair T k z,intermediate z hzw (Or.inr ⟨em,Or.inl h⟩)⟩
+  · obtain ⟨v,hbv,hvw⟩ := hw.2 b h
+    exact ⟨pair T k v,intermediate v hvw (Or.inr ⟨em,Or.inr ⟨ea,hbv⟩⟩)⟩
+
+private def spreadIndex (i : N.Ordinal) : N.Ordinal :=
+  T.ordinalSucc (pair T i T.ordinalFrame.firstLimit)
+
+/-- A represented injective allocation of ordinal indices to strictly
+larger nonzero limit ordinals. -/
+def limitSpread (i : N.Ordinal) : N.Ordinal :=
+  pair T (spreadIndex T i) T.ordinalFrame.firstLimit
+
+theorem limitSpread_injective : Function.Injective (limitSpread T) := by
+  intro i j h
+  exact (pair_injective T (T.ordinalFrame.succ_injective (pair_injective T h).1)).1
+
+theorem limitSpread_above (i : N.Ordinal) : T.ordinalFrame.lt i (limitSpread T i) := by
+  have h : T.ordinalFrame.lt i (spreadIndex T i) :=
+    (T.ordinalFrame.below_succ ..).mpr (left_bound T i T.ordinalFrame.firstLimit)
+  change LT i (pair T (spreadIndex T i) T.ordinalFrame.firstLimit)
+  exact (left_bound T (spreadIndex T i) T.ordinalFrame.firstLimit).elim
+    (fun e => e ▸ h) (T.ordinalFrame.trans h)
+
+theorem limitSpread_limit (i : N.Ordinal) : T.ordinalFrame.IsLimit (limitSpread T i) :=
+  pair_with_limit T ((T.ordinalFrame.below_succ ..).mpr
+    (right_bound T i T.ordinalFrame.firstLimit)) T.ordinalFrame.firstLimit_limit
+
+def limitSpreadGraph : ClassTemplate N [.set,.set] :=
+  let body : ClassTemplate N [.set,.set,.set,.set,.set] :=
+    ((graph T).at3 v3 v2 v1).conj
+      ((ClassTemplate.atom (.successorSpec v1 v0)).conj ((graph T).at3 v0 v2 v4))
+  (((body.ex .set).ex .set)).fix (s := .set) T.ordinalFrame.firstLimit.val
+
+theorem limitSpreadGraph_correct (a b : U) :
+    (limitSpreadGraph T).holds (ClassTemplate.val2 N (s := .set) (t := .set) a b) ↔
+      ∃ i : N.Ordinal, a = i.val ∧ b = (limitSpread T i).val := by
+  simp only [limitSpreadGraph,ClassTemplate.holds_fix,ClassTemplate.holds_ex,ClassTemplate.holds_conj,
+    ClassTemplate.holds_at3,ClassTemplate.holds_atom,
+    ClassTemplate.val2,TwoSortedModel.Valuation.push,TwoSortedModel.domain]
+  constructor
+  · rintro ⟨x,y,hax,hxy,hyb⟩
+    obtain ⟨i,j,rfl,ej,rfl⟩ := (graph_correct T _ _ _).mp hax
+    have e : T.ordinalFrame.firstLimit = j := Subtype.ext ej
+    subst j
+    obtain ⟨k,l,ey,el,eb⟩ := (graph_correct T _ _ _).mp hyb
+    have e : T.ordinalFrame.firstLimit = l := Subtype.ext el
+    subst l
+    have hk : k = spreadIndex T i := Subtype.ext
+      (ey.symm.trans (T.successorSet_unique hxy (T.ordinalSucc_spec _)))
+    exact ⟨i,rfl,eb.trans (congrArg (fun p => (pair T p T.ordinalFrame.firstLimit).val) hk)⟩
+  · rintro ⟨i,rfl,rfl⟩
+    let w := T.ordinalFrame.firstLimit
+    exact ⟨(pair T i w).val,(spreadIndex T i).val,
+      (graph_correct T _ _ _).mpr ⟨i,w,rfl,rfl,rfl⟩,
+      T.ordinalSucc_spec _,(graph_correct T _ _ _).mpr ⟨spreadIndex T i,w,rfl,rfl,rfl⟩⟩
+
 end
 
 end AmbientOrdinalPairing

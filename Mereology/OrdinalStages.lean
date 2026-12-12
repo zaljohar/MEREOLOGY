@@ -110,12 +110,11 @@ structure PayloadCodes (I : Type u) (U : Type v) (O : OrdinalFrame I) where
   emptyProfilesBelow : I → U
   mem_emptyProfilesBelow : ∀ q i, mem q (emptyProfilesBelow i) ↔ O.lt q.1 i ∧ q.2 = empty
 
-/-- Private successor stages are assigned before the hierarchy is built. -/
+/-- Private stages are assigned before the hierarchy is built. -/
 structure PrivateStages {I : Type u} (U : Type v) (O : OrdinalFrame I) where
   tag : PotentialLabel I U → I
   injective : ∀ {a b}, tag a = tag b → a = b
   above : ∀ a, O.lt a.1 (tag a)
-  successor : ∀ a, ∃ i, tag a = O.succ i
   enabled : Bool := true
 
 namespace PrivateStages
@@ -133,11 +132,15 @@ def ofEnumeration (j : PotentialLabel I U → I)
   injective := fun h => hJ (hSpread (O.succ_injective h))
   above := fun q => O.trans ((hRank q).elim (fun e => e.symm ▸ hAbove (j q))
       (fun h => O.trans h (hAbove (j q)))) (O.lt_succ _)
-  successor := fun q => ⟨spread (j q),rfl⟩
 
 end PrivateStages
 
 namespace PrivateStages
+
+/-- The legacy naming selector needs tags whose carriers have successor grade. -/
+def SuccessorTags {I : Type u} {U : Type v} {O : OrdinalFrame I}
+    (S : PrivateStages U O) : Prop :=
+  ∀ q, ∃ i, S.tag q = O.succ i
 
 def Eligible {I : Type u} {U : Type v} {O : OrdinalFrame I}
     (S : PrivateStages U O) (q : PotentialLabel I U) : Prop :=
@@ -268,18 +271,18 @@ theorem admitted_first_successor {p : U} (hp : H.admitted (O.succ O.zero,p)) :
     exact h.symm ▸ ha
   exact Prod.ext he ((H.admitted_root_iff _).mp hp')
 
-theorem tag_stage_mixed {q a : PotentialLabel I U}
+theorem tag_stage_mixed (hSucc : S.SuccessorTags) {q a : PotentialLabel I U}
     (ha : H.admitted a) (hTag : a.1 = S.tag q)
     (hMix : ∃ b c, C.mem b a.2 ∧ C.mem c a.2 ∧ b.1 ≠ c.1) :
     a.2 = C.pair C.root q := by
   rcases (H.equation a).mp ha with
     ⟨e,_⟩ | ⟨j,_,h⟩ | ⟨p,_,_,et,ep⟩ | ⟨hl,_⟩
-  · obtain ⟨j,hj⟩ := S.successor q
+  · obtain ⟨j,hj⟩ := hSucc q
     exact (O.succ_ne_zero j (hj.symm.trans (hTag.symm.trans e))).elim
   · obtain ⟨b,c,hb,hc,hne⟩ := hMix
     exact (hne ((h b hb).1.trans (h c hc).1.symm)).elim
   · exact (S.injective (et.symm.trans hTag)) ▸ ep
-  · obtain ⟨j,hj⟩ := S.successor q
+  · obtain ⟨j,hj⟩ := hSucc q
     exact (O.succ_not_limit j ((hTag.trans hj) ▸ hl)).elim
 
 /-- The recursion equation determines the hierarchy uniquely whenever

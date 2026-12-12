@@ -111,7 +111,7 @@ private theorem bounded_marker_type (B : CodedStages H) {i j : N.Ordinal}
   have ht := (type_iff_marker T E H A).mpr ⟨j,rfl⟩
   exact ⟨ht,(C.stageAtom_type ht).mp (h _ ⟨ht.1.1,C.partRefl _⟩)⟩
 
-theorem every_profile_operational_name (B : CodedStages H) (hEnabled : S.enabled = true)
+theorem every_profile_operational_name (B : CodedStages H) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true)
     (a : Label H) : (K).OperationalName (setOf T E H A a) := by
   let C := treeBase T E H A B
   let z := T.ordinalFrame.zero
@@ -148,7 +148,7 @@ theorem every_profile_operational_name (B : CodedStages H) (hEnabled : S.enabled
       refine Or.inr (Or.inl ⟨hNext,liftName hX (fun _ hY => hY.1.2.1) fun Y => ?_⟩)
       exact (and_congr C.typeFibre_iff C.occupied_iff).trans
         ((and_congr Iff.rfl (by simp)).trans (hName Y))
-  · obtain ⟨t,htz,e,r,he,hr,hName⟩ := bounded_private_tag_name T E H A B a ⟨hEnabled,h⟩
+  · obtain ⟨t,htz,e,r,he,hr,hName⟩ := bounded_private_tag_name T E H A B hSucc a ⟨hEnabled,h⟩
     have hb := bounded_marker_type T E H A B (he ▸ e.property)
     have hBelow := T.ordinalFrame.trans (S.above a.val) ((marker_below T E H A).mp hb.2)
     have hX := (C.stage_set_iff (typed_set T E H A a)).mpr ((marker_below T E H A).mpr hBelow)
@@ -156,13 +156,13 @@ theorem every_profile_operational_name (B : CodedStages H) (hEnabled : S.enabled
       hr.symm ▸ (marker_below T E H A).mpr htz,hX,Or.inr (Or.inr (Or.inr ?_))⟩
     exact liftName hX (fun _ hY => hY.1) fun Y => C.tagRead_iff.trans (hName Y)
 
-theorem tree_operational_theory (B : CodedStages H) (hEnabled : S.enabled = true) :
+theorem tree_operational_theory (B : CodedStages H) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) :
     OperationalTheory K where
   toBaseTheory := treeBase T E H A B
   naming := by
     intro X hX
     obtain ⟨a,rfl⟩ := labeled_eq_set T E H A hX
-    exact every_profile_operational_name T E H A B hEnabled a
+    exact every_profile_operational_name T E H A B hSucc hEnabled a
 
 end Mereology.AmbientProfileTrees
 
@@ -184,6 +184,6 @@ theorem finite_tree_operational (T : KelleyMorse N) (hGC : N.GlobalChoice) :
   obtain ⟨a,ha⟩ := RepresentedHistories.admittedClass C E S
   let A : RepresentedProfiles.Admission C E H := ⟨a,ha⟩
   let B := (E.historyEncoding C).codedStages C S.scheme (RepresentedHistories.classRepresentations C E S)
-  exact ⟨_,_,AmbientProfileTrees.tree_operational_theory C E H A B rfl⟩
+  exact ⟨_,_,AmbientProfileTrees.tree_operational_theory C E H A B (ReverseGlobalChoice.tags_successor C G) rfl⟩
 
 end Mereology.KelleyMorse

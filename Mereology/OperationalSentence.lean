@@ -119,7 +119,7 @@ theorem finite_tree_translates_operational_axioms (T : KelleyMorse N)
   let B := (E.historyEncoding C).codedStages C S.scheme
     (RepresentedHistories.classRepresentations C E S)
   let I := AmbientProfileTrees.interpretation C E H A
-  have h := AmbientProfileTrees.tree_operational_theory C E H A B rfl
+  have h := AmbientProfileTrees.tree_operational_theory C E H A B (ReverseGlobalChoice.tags_successor C G) rfl
   refine ⟨_, _, I, fun p hp v => ?_⟩
   exact (I.translate_correct p _ _ v (fun _ => rfl)).mpr (h.realize_axiom hp v)
 

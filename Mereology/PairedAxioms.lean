@@ -635,6 +635,63 @@ theorem BaseTheory.realize_base_axiom {D : Type u} {M : Structure D} (T : BaseTh
       (fun w => (Mereology.Paired.size.{u} f).property D M w |>.mpr (T.size f (w ∘ slot))) v
 
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 12000000 in
+/-- Recover the paired base theory from realization of its exact sentence
+presentation. The schema instances recover arbitrary parameter valuations. -/
+theorem baseTheory_of_realize_axioms {D : Type u} {M : Structure D}
+    (hne : Nonempty D) (h : ∀ p, BaseAxiom p → ∀ v, p.realize M v) : BaseTheory M := by
+  let v : Nat → D := fun _ => Classical.choice hne
+  have realized {P : ∀ {D : Type u}, Structure D → Prop} (q : Quoted P)
+      (hq : BaseAxiom q.val.close) : P M :=
+    (q.property D M v).mp ((Formula.realize_close M q.val).mp (h _ hq) v)
+  have valuation (w : Nat → D) : ∃ v : Nat → D, v ∘ slot = w := by
+    refine ⟨fun i => w (i / 2), ?_⟩
+    funext i
+    change w ((2 * i + 1) / 2) = w i
+    congr 1
+    omega
+  refine {
+    inhabited := hne
+    partRefl := realized (Mereology.Paired.partRefl.{u}) .partRefl
+    partAntisymm := fun {x y} => realized (Mereology.Paired.partAntisymm.{u}) .partAntisymm x y
+    partTrans := fun {x y z} => realized (Mereology.Paired.partTrans.{u}) .partTrans x y z
+    supplementation := fun {x y} => realized (Mereology.Paired.supplementation.{u}) .supplementation x y
+    atomicity := realized (Mereology.Paired.atomicity.{u}) .atomicity
+    labelIdentity := fun {a b X Y} => realized (Mereology.Paired.labelIdentity.{u}) .labelIdentity a b X Y
+    atomicLabels := fun {a X} => realized (Mereology.Paired.atomicLabels.{u}) .atomicLabels a X
+    uniqueEmpty := fun {a X} => realized (Mereology.Paired.uniqueEmpty.{u}) .uniqueEmpty a X
+    rawIrreflexive := realized (Mereology.Paired.rawIrreflexive.{u}) .rawIrreflexive
+    foundation := realized (Mereology.Paired.foundation.{u}) .foundation
+    infinity := realized (Mereology.Paired.infinity.{u}) .infinity
+    restriction := realized (Mereology.Paired.restriction.{u}) .restriction
+    pairFunctional := fun {a b c d} => realized (Mereology.Paired.pairFunctional.{u}) .pairFunctional a b c d
+    pairIdentity := fun {a b c d p q} => realized (Mereology.Paired.pairIdentity.{u}) .pairIdentity a b c d p q
+    pairAtomicity := fun {a b c} => realized (Mereology.Paired.pairAtomicity.{u}) .pairAtomicity a b c
+    pairExclusion := fun {a b c} => realized (Mereology.Paired.pairExclusion.{u}) .pairExclusion a b c
+    pairTotality := fun {a b} => realized (Mereology.Paired.pairTotality.{u}) .pairTotality a b
+    atomicComprehension := ?_
+    successor := ?_
+    limit := ?_
+    size := ?_
+  }
+  · intro f w
+    obtain ⟨v', rfl⟩ := valuation w
+    let q := Mereology.Paired.atomicComprehension.{u} f
+    exact (q.property D M v').mp ((Formula.realize_close M q.val).mp (h _ (.atomicComprehension f)) v')
+  · intro f w
+    obtain ⟨v', rfl⟩ := valuation w
+    let q := Mereology.Paired.successor.{u} f
+    exact (q.property D M v').mp ((Formula.realize_close M q.val).mp (h _ (.successor f)) v')
+  · intro f w
+    obtain ⟨v', rfl⟩ := valuation w
+    let q := Mereology.Paired.limit.{u} f
+    exact (q.property D M v').mp ((Formula.realize_close M q.val).mp (h _ (.limit f)) v')
+  · intro f w
+    obtain ⟨v', rfl⟩ := valuation w
+    let q := Mereology.Paired.size.{u} f
+    exact (q.property D M v').mp ((Formula.realize_close M q.val).mp (h _ (.size f)) v')
+
 inductive Axiom : Formula → Prop
   | partRefl : Axiom ((Mereology.Paired.partRefl.{0}).val.close)
   | partAntisymm : Axiom ((Mereology.Paired.partAntisymm.{0}).val.close)
