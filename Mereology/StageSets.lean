@@ -87,7 +87,8 @@ private noncomputable def codeStep (i : I) (prev : ∀ j, O.lt j i → U) : U :=
       let j := Classical.choose hs
       let hj : O.lt j i := (Classical.choose_spec hs).symm ▸ O.lt_succ j
       B.toStageSetAlgebra.tagged S i (B.earlierUnion i prev) (B.gradePower i (prev j hj))
-    else B.insert (i,C.empty) (B.filterCofinal i (B.gradePower i (B.earlierUnion i prev)))
+    else B.toStageSetAlgebra.tagged S i (B.earlierUnion i prev)
+      (B.insert (i,C.empty) (B.filterCofinal i (B.gradePower i (B.earlierUnion i prev))))
 
 /-- The recursion carried out in the ambient set codes. -/
 noncomputable def levels (i : I) : U := w.fix (B.codeStep S) i
@@ -147,23 +148,23 @@ theorem levels_correct (i : I) (q : PotentialLabel I U) :
       · rename_i hs
         have hl : O.IsLimit i :=
           (O.zero_or_succ_or_limit i).resolve_left hz |>.resolve_left hs
-        rw [B.mem_insert,B.mem_filterCofinal,B.mem_gradePower]
+        rw [B.toStageSetAlgebra.mem_tagged,B.mem_insert,B.mem_filterCofinal,B.mem_gradePower]
         constructor
-        · rintro (rfl | ⟨⟨hgrade,hm⟩,hc⟩)
+        · rintro ((rfl | ⟨⟨hgrade,hm⟩,hc⟩) | ⟨a,ha,hm,et,rfl⟩)
           · exact ⟨rfl,(H).admitted_empty _⟩
           · refine ⟨hgrade,?_⟩
             have h := (H).admitted_limit hl (fun a ha => (hearlier a).mp (hm a ha)) hc
             exact (show (i,q.2) = q from Prod.ext hgrade.symm rfl) ▸ h
+          · exact ⟨rfl,et.symm ▸ (H).admitted_tag ((hearlier a).mp hm).2 ha⟩
         · rintro ⟨hgrade,hq⟩
           rcases ((H).stage_iff i q.2).mp
             ((Prod.ext hgrade rfl : q = (i,q.2)) ▸ hq) with
-            ⟨e,_⟩ | ⟨j,ej,_⟩ | ⟨a,_,_,et,_⟩ | ⟨_,ep | ⟨hp,hc⟩⟩
+            ⟨e,_⟩ | ⟨j,ej,_⟩ | ⟨a,ha,hm,et,ep⟩ | ⟨_,ep | ⟨hp,hc⟩⟩
           · exact (hz e).elim
           · exact (hs ⟨j,ej⟩).elim
-          · obtain ⟨j,ej⟩ := S.successor a
-            exact (hs ⟨j,et.trans ej⟩).elim
-          · exact Or.inl (Prod.ext hgrade ep)
-          · exact Or.inr ⟨⟨hgrade,fun a ha => (hearlier a).mpr (hp a ha)⟩,hc⟩
+          · exact Or.inr ⟨a,ha,(hearlier a).mpr hm,et,Prod.ext hgrade ep⟩
+          · exact Or.inl (Or.inl (Prod.ext hgrade ep))
+          · exact Or.inl (Or.inr ⟨⟨hgrade,fun a ha => (hearlier a).mpr (hp a ha)⟩,hc⟩)
 
 theorem mem_allEarlier (i : I) (q : PotentialLabel I U) :
     C.mem q (B.earlierUnion i (fun j _ => B.levels S w j)) ↔ O.lt q.1 i ∧ (H).admitted q :=

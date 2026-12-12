@@ -177,30 +177,25 @@ private theorem privatePayload_correct (i : N.Ordinal) (h p : U) :
 
 private def successorPayload : ClassTemplate N [.set,.set,.set] :=
   (((previous v0 v1).conj
-    ((((mem v0 v4).imp ((hasLevel E).at3 v1 v3 v0)).all .set).disj
-      ((privatePayload T E S).at3 v1 v2 v3)))).ex .set
+    (((mem v0 v4).imp ((hasLevel E).at3 v1 v3 v0)).all .set))).ex .set
 
 private theorem successorPayload_correct (i : N.Ordinal) (h p : U) :
-    (successorPayload T E S).holds (ClassTemplate.val3 N (s := .set) (t := .set) (k := .set) i.val h p) ↔
-      ∃ j, i = (O).succ j ∧ ((∀ r, (C).mem r p → (C).mem r ((A).imageAt j h)) ∨
-        ∃ q, S.scheme.Eligible q ∧ (C).mem q ((A).imageBefore i h) ∧
-          i = S.scheme.tag q ∧ p = (C).pair (C).root q) := by
+    (successorPayload E).holds (ClassTemplate.val3 N (s := .set) (t := .set) (k := .set) i.val h p) ↔
+      ∃ j, i = (O).succ j ∧ ∀ r, (C).mem r p → (C).mem r ((A).imageAt j h) := by
   simp only [successorPayload,previous,ClassTemplate.holds_ex,ClassTemplate.holds_conj,
-    holds_ord,holds_succ,ClassTemplate.holds_disj,ClassTemplate.holds_all,ClassTemplate.holds_imp,
+    holds_ord,holds_succ,ClassTemplate.holds_all,ClassTemplate.holds_imp,
     holds_mem,ClassTemplate.holds_at3,ClassTemplate.val3,TwoSortedModel.Valuation.push,
     TwoSortedModel.domain]
   constructor
   · rintro ⟨j,⟨hj,hs⟩,hr⟩
     let k : N.Ordinal := ⟨j,hj⟩
-    refine ⟨k,(previous_correct T k i).mp hs,?_⟩
-    exact hr.imp (fun f r hm => (hasLevel_correct T E k h _).mp (f _ hm))
-      (privatePayload_correct T E S i h p).mp
+    exact ⟨k,(previous_correct T k i).mp hs,
+      fun r hm => (hasLevel_correct T E k h (E.encode r)).mp (hr _ hm)⟩
   · rintro ⟨j,e,hr⟩
     refine ⟨j.val,⟨j.property,(previous_correct T j i).mpr e⟩,?_⟩
-    exact hr.imp (fun f z hm => by
-      obtain ⟨q,rfl⟩ := E.surjective z
-      exact (hasLevel_correct T E j h _).mpr (f q hm))
-      (privatePayload_correct T E S i h p).mpr
+    intro z hm
+    obtain ⟨r,rfl⟩ := E.surjective z
+    exact (hasLevel_correct T E j h (E.encode r)).mpr (hr r hm)
 
 private def limitPayload : ClassTemplate N [.set,.set,.set,.set] :=
   ((hasPrevious (N := N)).at1 v0).neg.conj
@@ -231,11 +226,29 @@ private theorem limitPayload_correct (i : N.Ordinal) (h : U) (q : N.Ordinal × U
   obtain ⟨r,rfl⟩ := E.surjective z
   exact (earlier_correct T E i h _).mpr (f r hz)
 
+private def nonzeroPayload : ClassTemplate N [.set,.set,.set,.set] :=
+  ((successorPayload E).at3 v0 v1 v2).disj
+    ((limitPayload E).disj ((privatePayload T E S).at3 v0 v1 v2))
+
+private theorem nonzeroPayload_correct (i : N.Ordinal) (h : U) (q : N.Ordinal × U) :
+    (nonzeroPayload T E S).holds
+      (ClassTemplate.val4 N (s := .set) (t := .set) (k := .set) (l := .set)
+        i.val h q.2 (E.encode q)) ↔
+      (∃ j, i = (O).succ j ∧ ∀ r, (C).mem r q.2 → (C).mem r ((A).imageAt j h)) ∨
+      ((¬ ∃ j, i = (O).succ j) ∧ (q.2 = (C).empty ∨
+        (∀ r, (C).mem r q.2 → (C).mem r ((A).imageBefore i h)) ∧
+          (C).StrictlyCofinal q.2 i)) ∨
+      (∃ r, S.scheme.Eligible r ∧ (C).mem r ((A).imageBefore i h) ∧
+        i = S.scheme.tag r ∧ q.2 = (C).pair (C).root r) := by
+  simp only [nonzeroPayload,ClassTemplate.holds_disj,ClassTemplate.holds_at3,
+    ClassTemplate.val4,TwoSortedModel.Valuation.push]
+  exact or_congr (successorPayload_correct T E i h q.2)
+    (or_congr (limitPayload_correct T E i h q) (privatePayload_correct T E S i h q.2))
+
 /-- Membership in the next stage, evaluated on any candidate history. -/
 private def outputMember : ClassTemplate N [.set,.set,.set] :=
   (((E.graph.at3 v1 v0 v3).conj (((empty v1).conj (empty v0)).disj
-    ((empty v1).neg.conj (((successorPayload T E S).at3 v1 v2 v0).disj
-      ((limitPayload E).at4 v1 v2 v0 v3)))))).ex .set
+    ((empty v1).neg.conj ((nonzeroPayload T E S).at4 v1 v2 v0 v3))))).ex .set
 
 private theorem outputMember_correct (i : N.Ordinal) (h x : U) :
     (outputMember T E S).holds (ClassTemplate.val3 N (s := .set) (t := .set) (k := .set) i.val h x) ↔
@@ -243,25 +256,19 @@ private theorem outputMember_correct (i : N.Ordinal) (h x : U) :
   obtain ⟨q,rfl⟩ := E.surjective x
   change _ ↔ (C).mem q ((A).output S.scheme i h)
   simp only [outputMember,ClassTemplate.holds_ex,ClassTemplate.holds_conj,ClassTemplate.holds_disj,
-    ClassTemplate.holds_neg,E.graph_at,holds_empty,ClassTemplate.holds_at3,ClassTemplate.holds_at4,
+    ClassTemplate.holds_neg,E.graph_at,holds_empty,ClassTemplate.holds_at4,
     ClassTemplate.val3,TwoSortedModel.Valuation.push,TwoSortedModel.domain]
   have eliminatePayload :
       (∃ p, (∃ j : N.Ordinal, i.val = j.val ∧ E.encode q = E.encode (j,p)) ∧
         ((N.EmptySet i.val ∧ N.EmptySet p) ∨
-        ¬ N.EmptySet i.val ∧
-          ((successorPayload T E S).holds
-              (ClassTemplate.val3 N (s := .set) (t := .set) (k := .set) i.val h p) ∨
-            (limitPayload E).holds
-              (ClassTemplate.val4 N (s := .set) (t := .set) (k := .set) (l := .set)
-                i.val h p (E.encode q))))) ↔
+          ¬ N.EmptySet i.val ∧ (nonzeroPayload T E S).holds
+            (ClassTemplate.val4 N (s := .set) (t := .set) (k := .set) (l := .set)
+              i.val h p (E.encode q)))) ↔
       q.1 = i ∧
         ((N.EmptySet i.val ∧ N.EmptySet q.2) ∨
-        ¬ N.EmptySet i.val ∧
-          ((successorPayload T E S).holds
-              (ClassTemplate.val3 N (s := .set) (t := .set) (k := .set) i.val h q.2) ∨
-            (limitPayload E).holds
-              (ClassTemplate.val4 N (s := .set) (t := .set) (k := .set) (l := .set)
-                i.val h q.2 (E.encode q)))) := by
+          ¬ N.EmptySet i.val ∧ (nonzeroPayload T E S).holds
+            (ClassTemplate.val4 N (s := .set) (t := .set) (k := .set) (l := .set)
+              i.val h q.2 (E.encode q))) := by
     constructor
     · rintro ⟨p,⟨j,e,eq⟩,hp⟩
       have e' := E.injective eq
@@ -270,8 +277,7 @@ private theorem outputMember_correct (i : N.Ordinal) (h x : U) :
     · intro ⟨e,hp⟩
       exact ⟨q.2,⟨i,rfl,congrArg E.encode (Prod.ext e rfl)⟩,hp⟩
   refine eliminatePayload.trans ?_
-  rw [zero_correct T,emptyPayload_correct T E,
-    successorPayload_correct T E S,limitPayload_correct T E]
+  rw [zero_correct T,emptyPayload_correct T E,nonzeroPayload_correct T E S]
   unfold HistoryAlgebra.output
   split
   · rename_i e
@@ -280,35 +286,37 @@ private theorem outputMember_correct (i : N.Ordinal) (h x : U) :
     constructor
     · rintro ⟨hg,h⟩
       exact Prod.ext hg ((h.resolve_right (fun h' => h'.1 rfl)).2)
-    · intro h
-      exact ⟨congrArg Prod.fst h,Or.inl ⟨rfl,congrArg Prod.snd h⟩⟩
+    · intro h'
+      exact ⟨congrArg Prod.fst h',Or.inl ⟨rfl,congrArg Prod.snd h'⟩⟩
   · rename_i e
     simp only [e,false_and,not_false_eq_true,true_and,false_or]
     split
     · rename_i hs
       rw [(A).toStageSetAlgebra.mem_tagged,(A).mem_gradePower]
       constructor
-      · rintro ⟨hg,⟨j,hj,hr⟩ | ⟨hn,_⟩⟩
+      · rintro ⟨hg,⟨j,hj,hp⟩ | ⟨hn,_⟩ | ⟨r,hr,hm,ht,hp⟩⟩
         · have ej := (O).succ_injective (hj.symm.trans hs.choose_spec)
-          exact hr.elim (fun h => Or.inl ⟨hg,ej ▸ h⟩)
-            (fun ⟨r,hr,hm,ht,hp⟩ => Or.inr ⟨r,hr,hm,ht,Prod.ext hg hp⟩)
+          exact Or.inl ⟨hg,ej ▸ hp⟩
         · exact (hn hs).elim
+        · exact Or.inr ⟨r,hr,hm,ht,Prod.ext hg hp⟩
       · rintro (⟨hg,hp⟩ | ⟨r,hr,hm,ht,he⟩)
-        · exact ⟨hg,Or.inl ⟨hs.choose,hs.choose_spec,Or.inl hp⟩⟩
-        · exact ⟨congrArg Prod.fst he,Or.inl
-            ⟨hs.choose,hs.choose_spec,Or.inr ⟨r,hr,hm,ht,congrArg Prod.snd he⟩⟩⟩
+        · exact ⟨hg,Or.inl ⟨hs.choose,hs.choose_spec,hp⟩⟩
+        · exact ⟨congrArg Prod.fst he,Or.inr (Or.inr
+            ⟨r,hr,hm,ht,congrArg Prod.snd he⟩)⟩
     · rename_i hs
       simp only [hs,not_false_eq_true,true_and]
-      rw [(A).mem_insert,(A).mem_filterCofinal,(A).mem_gradePower]
+      rw [(A).toStageSetAlgebra.mem_tagged,(A).mem_insert,(A).mem_filterCofinal,(A).mem_gradePower]
       constructor
-      · rintro ⟨hg,⟨j,hj,_⟩ | hp | ⟨ha,hc⟩⟩
+      · rintro ⟨hg,⟨j,hj,_⟩ | (hp | ⟨ha,hc⟩) | ⟨r,hr,hm,ht,hp⟩⟩
         · exact (hs ⟨j,hj⟩).elim
-        · exact Or.inl (Prod.ext hg hp)
-        · exact Or.inr ⟨⟨hg,ha⟩,hc⟩
-      · rintro (he | ⟨⟨hg,ha⟩,hc⟩)
-        · exact ⟨congrArg Prod.fst he,Or.inr (Or.inl (congrArg Prod.snd he))⟩
-        · exact ⟨hg,Or.inr (Or.inr ⟨ha,hc⟩)⟩
-
+        · exact Or.inl (Or.inl (Prod.ext hg hp))
+        · exact Or.inl (Or.inr ⟨⟨hg,ha⟩,hc⟩)
+        · exact Or.inr ⟨r,hr,hm,ht,Prod.ext hg hp⟩
+      · rintro ((he | ⟨⟨hg,ha⟩,hc⟩) | ⟨r,hr,hm,ht,he⟩)
+        · exact ⟨congrArg Prod.fst he,Or.inr (Or.inl (Or.inl (congrArg Prod.snd he)))⟩
+        · exact ⟨hg,Or.inr (Or.inl (Or.inr ⟨ha,hc⟩))⟩
+        · exact ⟨congrArg Prod.fst he,Or.inr (Or.inr
+            ⟨r,hr,hm,ht,congrArg Prod.snd he⟩)⟩
 
 private def through (j i : Variable .set Γ) : ClassTemplate N Γ :=
   (ord j).conj ((eq j i).disj (mem j i))

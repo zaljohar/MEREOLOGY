@@ -124,8 +124,7 @@ def tags : RepresentedTags T (coding T G) where
     { tag := fun q => T.ordinalSucc (packedOrdinal T G q)
       injective := fun e => packedOrdinal_injective T G (T.ordinalFrame.succ_injective e)
       above := fun q => (T.ordinalFrame.below_succ ..).mpr
-        (left_bound T q.1 (G.index q.2))
-      successor := fun q => ⟨packedOrdinal T G q,rfl⟩ }
+        (left_bound T q.1 (G.index q.2)) }
   graph := tagSpec G
   graph_correct := by
     intro z i
@@ -142,6 +141,44 @@ def tags : RepresentedTags T (coding T G) where
       let j := packedOrdinal T G q
       exact ⟨j.val,(enumerationSpec_correct G _ _).mpr ⟨j,rfl,rfl⟩,T.ordinalSucc_spec j⟩
 
+theorem tags_successor : (tags T G).scheme.SuccessorTags :=
+  fun q => ⟨packedOrdinal T G q,rfl⟩
+
+private def limitTagSpec : ClassTemplate N [.set,.set] :=
+  (((enumerationSpec G).at2 v0 v1).conj
+    ((limitSpreadGraph T).at2 v0 v2)).ex .set
+
+/-- Use the represented ordinal enumeration to give each potential profile
+a distinct nonzero limit grade above the profile. -/
+def limitTags : RepresentedTags T (coding T G) where
+  scheme :=
+    { tag := fun q => limitSpread T (packedOrdinal T G q)
+      injective := fun e => packedOrdinal_injective T G (limitSpread_injective T e)
+      above := fun q => (left_bound T q.1 (G.index q.2)).elim
+        (fun e => e.symm ▸ limitSpread_above T (packedOrdinal T G q))
+        (fun h => T.ordinalFrame.trans h (limitSpread_above T (packedOrdinal T G q))) }
+  graph := limitTagSpec T G
+  graph_correct := by
+    intro z i
+    simp only [limitTagSpec,ClassTemplate.holds_ex,ClassTemplate.holds_conj,ClassTemplate.holds_at2,
+      ClassTemplate.val2,TwoSortedModel.Valuation.push,TwoSortedModel.domain]
+    constructor
+    · rintro ⟨a,ha,hs⟩
+      obtain ⟨q,e⟩ := (coding T G).surjective z
+      obtain ⟨j,rfl,ej⟩ := (enumerationSpec_correct G a z).mp ha
+      have ep : packedOrdinal T G q = j := by
+        simpa only [coding,encode,G.index_value] using congrArg G.index (e.trans ej)
+      obtain ⟨k,ek,ei⟩ := (limitSpreadGraph_correct T _ _).mp hs
+      exact ⟨q,e.symm,((Subtype.ext ek : j = k).symm.trans ep.symm) ▸ ei⟩
+    · rintro ⟨q,rfl,rfl⟩
+      let j := packedOrdinal T G q
+      exact ⟨j.val,(enumerationSpec_correct G _ _).mpr ⟨j,rfl,rfl⟩,
+        (limitSpreadGraph_correct T _ _).mpr ⟨j,rfl,rfl⟩⟩
+
+theorem limitTags_limit (q : N.Ordinal × U) :
+    T.ordinalFrame.IsLimit ((limitTags T G).scheme.tag q) :=
+  limitSpread_limit T (packedOrdinal T G q)
+
 include T in
 /-- Every model of Kelley–Morse with a represented Global Choice
 bijection yields a model of the full mereological theory. -/
@@ -149,7 +186,7 @@ theorem reverse_model_of_globalChoice (h : N.GlobalChoice) :
     ∃ (D : Type u) (M : LanguageStructure D), Nonempty (FullTheory M) := by
   obtain ⟨c,hf,hb⟩ := h
   let g : Enumeration (N := N) := ⟨c,hf,hb⟩
-  obtain ⟨M,hM⟩ := RepresentedProfiles.reverse_model T (coding T g) (tags T g) rfl
+  obtain ⟨M,hM⟩ := RepresentedProfiles.reverse_model T (coding T g) (tags T g) (tags_successor T g) rfl
   exact ⟨_,M,hM⟩
 
 end

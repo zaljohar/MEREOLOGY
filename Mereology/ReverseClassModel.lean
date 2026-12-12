@@ -155,9 +155,9 @@ theorem reverse_full_model
     (S : PrivateStages U O) (G : (E.historyAlgebra T).ClassRepresentations S V)
     (R : ProfileAggregates (profileFrame (E.hierarchy T S G)) D)
     (complete : ∀ x, N.OrdinalSet x → ∃ i, x = V.ord i)
-    (F : E.ProfileTranslations T R) (hEnabled : S.enabled = true) : Nonempty (FullTheory R.structureOf) :=
+    (F : E.ProfileTranslations T R) (hSucc : S.SuccessorTags) (hEnabled : S.enabled = true) : Nonempty (FullTheory R.structureOf) :=
   OrdinalStages.reverse_full_model R (E.codedStages T S G)
-    (E.ambientClassOperations T complete F) hEnabled
+    (E.ambientClassOperations T complete F) hSucc hEnabled
 
 end HistoryEncoding
 end Mereology

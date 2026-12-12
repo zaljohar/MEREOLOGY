@@ -507,7 +507,7 @@ def translations : (E.historyEncoding T).ProfileTranslations T (aggregates T E H
 /-- The reverse construction from ambient axioms and two represented
 coding graphs. The hierarchy, aggregate domain and every formula
 translation are constructed internally. -/
-theorem reverse_model (P : RepresentedTags T E) (hEnabled : P.scheme.enabled = true) :
+theorem reverse_model (P : RepresentedTags T E) (hSucc : P.scheme.SuccessorTags) (hEnabled : P.scheme.enabled = true) :
     ∃ (M : LanguageStructure (Aggregate T E (RepresentedHistories.hierarchy T E P))),
       Nonempty (FullTheory M) := by
   let H := RepresentedHistories.hierarchy T E P
@@ -516,7 +516,7 @@ theorem reverse_model (P : RepresentedTags T E) (hEnabled : P.scheme.enabled = t
   exact ⟨(aggregates T E H K).structureOf,
     (E.historyEncoding T).reverse_full_model T P.scheme
       (RepresentedHistories.classRepresentations T E P) (aggregates T E H K)
-      T.ordinalPresentation_complete (translations T E H K) hEnabled⟩
+      T.ordinalPresentation_complete (translations T E H K) hSucc hEnabled⟩
 
 
 end
