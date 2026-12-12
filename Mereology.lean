@@ -31,6 +31,9 @@ import Mereology.RudimentaryGraphs
 import Mereology.OperationalRudimentary
 import Mereology.OperationalOrderChoice
 import Mereology.OperationalEquiInterpretability
+import Mereology.PrivateLimitEquiInterpretability
+import Mereology.PrivateLimitModelOfAxioms
+import Mereology.PairedCompleteness
 
 namespace Mereology.LanguageStructure
 
@@ -38,3 +41,4 @@ def ProperPart (M : LanguageStructure D) (x y : D) : Prop :=
   M.part x y ∧ x ≠ y
 
 end Mereology.LanguageStructure
+

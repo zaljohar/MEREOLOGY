@@ -1,0 +1,36 @@
+import Mereology.PairedCompleteness
+import Mereology.PrivateLimitNaming
+import Mereology.PrivateLimitProfiles
+import Mereology.PrivateLimitReverseInterpretation
+import Mereology.PrivateLimitEquiInterpretability
+import Mereology.PrivateLimitModelOfAxioms
+
+#print axioms Mereology.Paired.realize_homogeneitySentence
+#print axioms Mereology.Paired.realize_privateLimitNamingSentence
+#print axioms Mereology.Paired.PrivateLimitAxiom.closed
+#print axioms Mereology.Paired.PrivateLimitTheory.realize_axiom
+#print axioms Mereology.Paired.PrivateLimitTheory.consistent_of_model
+#print axioms Mereology.OrdinalStages.privateLimitRule_homogeneity
+#print axioms Mereology.OrdinalStages.privateLimitRule_tag_read
+#print axioms Mereology.Paired.BaseTheory.privateLimitRead_iff
+#print axioms Mereology.Paired.PrivateLimit.least_selected_label
+#print axioms Mereology.Paired.PrivateLimit.QuotientOrder.key_order_formula
+#print axioms Mereology.Paired.PrivateLimit.QuotientOrder.represented_key_order
+#print axioms Mereology.Paired.PrivateLimit.QuotientOrder.quotient_globalChoice
+#print axioms Mereology.Paired.PrivateLimit.reverse_interpretation
+
+#print axioms Mereology.AmbientOrdinalPairing.limitSpread_injective
+#print axioms Mereology.AmbientOrdinalPairing.limitSpread_above
+#print axioms Mereology.AmbientOrdinalPairing.limitSpread_limit
+#print axioms Mereology.AmbientOrdinalPairing.limitSpreadGraph_correct
+#print axioms Mereology.ReverseGlobalChoice.limitTags_limit
+#print axioms Mereology.AmbientProfileTrees.privateLimit_tree_homogeneity
+#print axioms Mereology.AmbientProfileTrees.every_profile_privateLimit_name
+#print axioms Mereology.KelleyMorse.finite_tree_privateLimit_translates
+#print axioms Mereology.KelleyMorse.finite_tree_privateLimit
+#print axioms Mereology.Paired.PrivateLimit.equi_interpretability
+
+#print axioms Mereology.Paired.baseTheory_of_realize_axioms
+#print axioms Mereology.Paired.privateLimitTheory_of_realize_axioms
+
+#print axioms Mereology.Paired.model_of_syntacticallyConsistent
