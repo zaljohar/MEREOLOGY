@@ -14,3 +14,18 @@ lake env lean --trust=0 Verification.lean
 ```
 
 The verification file reports the axioms of the exact theorem. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted in the audit.
+## Private-limit naming
+
+`PrivateLimitFullConsistency.lean` proves syntactic equiconsistency for
+guarded MK with represented Global Choice and the paired base with
+homogeneity and private-limit operational naming. It uses the original
+paired natural-deduction calculus, including its existing quantifier rules.
+
+After the package build, replay the private-limit source verification.
+
+```sh
+lake env lean --trust=0 PrivateLimitSourceVerification.lean
+```
+
+The full theorem and mutual interpretation are the targets of the fixed
+challenge in audit-private-limit.

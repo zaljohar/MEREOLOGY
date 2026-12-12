@@ -1,0 +1,10 @@
+import PrivateLimitFullConsistency
+import PrivateLimitConsistency
+
+#print axioms Mereology.Paired.PrivateLimit.equi_interpretability
+#print axioms Mereology.KelleyMorse.finite_tree_privateLimit_relative_consistency
+#print axioms Mereology.KelleyMorse.source_consistent_of_privateLimit_model
+#print axioms Mereology.KelleyMorse.source_consistent_iff_privateLimit_model
+#print axioms Mereology.KelleyMorse.source_consistent_of_privateLimit_axiomModel
+#print axioms Mereology.Paired.model_of_syntacticallyConsistent
+#print axioms Mereology.KelleyMorse.privateLimit_equiconsistent

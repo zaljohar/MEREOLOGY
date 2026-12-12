@@ -1,5 +1,6 @@
 import Mereology.OperationalSentence
 import Mereology.KelleyMorseAxioms
+import Mereology.OperationalEquiInterpretability
 import Foundation.FirstOrder.LK.Completeness
 
 namespace Mereology.KelleyMorse
@@ -183,5 +184,140 @@ theorem finite_tree_operational_relative_consistency (h : SourceConsistent) :
   obtain ⟨_, _, _, T, hGC⟩ := source_model h
   exact T.finite_tree_operational_consistency hGC
 
-end Mereology.KelleyMorse
+@[instance_reducible] private def encodeSource {U Cl : Type} (N : TwoSortedModel U Cl) :
+    Tarski.Structure sourceLanguage (U ⊕ Cl) where
+  func _ f := Empty.elim f
+  rel
+    | _, .sort .set, xs => ∃ x, xs 0 = Sum.inl x
+    | _, .sort .class, xs => ∃ x, xs 0 = Sum.inr x
+    | _, .eq, xs => xs 0 = xs 1
+    | _, .mem, xs => ∃ a b, xs 0 = Sum.inl a ∧ xs 1 = Sum.inl b ∧ N.mem a b
+    | _, .inClass, xs => ∃ a b, xs 0 = Sum.inl a ∧ xs 1 = Sum.inr b ∧ N.inClass a b
 
+private def embedSource {U Cl : Type} {N : TwoSortedModel U Cl} :
+    (s : Kind) → N.domain s → U ⊕ Cl
+  | .set => Sum.inl
+  | .class => Sum.inr
+
+private def encodeVal {U Cl : Type} {N : TwoSortedModel U Cl}
+    (v : N.Valuation Γ) (i : Fin Γ.length) : U ⊕ Cl :=
+  let ⟨s, j⟩ := Variable.fromIndex Γ i
+  embedSource s (v s j)
+
+private theorem encodeVal_index {U Cl : Type} {N : TwoSortedModel U Cl}
+    (v : N.Valuation Γ) (j : Variable s Γ) :
+    encodeVal v j.index = embedSource s (v s j) := by
+  unfold encodeVal
+  rw [Variable.fromIndex_index]
+
+private theorem encodeVal_push {U Cl : Type} {N : TwoSortedModel U Cl}
+    (v : N.Valuation Γ) (x : N.domain s) :
+    encodeVal (v.push x) = embedSource s x :> encodeVal v := by
+  funext i
+  refine Fin.cases rfl (fun j => ?_) i
+  simp only [encodeVal, Variable.fromIndex, Fin.cases_succ, Matrix.cons_val_succ]
+  cases Variable.fromIndex Γ j
+  rfl
+
+private theorem encodeSource_correct {U Cl : Type} {N : TwoSortedModel U Cl}
+    (p : ClassFormula Γ) (v : N.Valuation Γ) :
+    @Semiformula.Evalb _ _ _ (encodeSource N) (encodeVal v) (compileSource p) ↔ p.holds N v := by
+  letI inst := encodeSource N
+  change Semiformula.Evalb (encodeVal v) (compileSource p) ↔ _
+  induction p with
+  | falsum => exact Iff.rfl
+  | setEq i j =>
+    rw [compileSource, readBinary, encodeVal_index, encodeVal_index]
+    change ((Sum.inl (v .set i) : U ⊕ Cl) = Sum.inl (v .set j)) ↔ _
+    exact Sum.inl.inj_iff
+  | classEq i j =>
+    rw [compileSource, readBinary, encodeVal_index, encodeVal_index]
+    change ((Sum.inr (v .class i) : U ⊕ Cl) = Sum.inr (v .class j)) ↔ _
+    exact Sum.inr.inj_iff
+  | setMem i j =>
+    rw [compileSource, readBinary, encodeVal_index, encodeVal_index]
+    change (∃ a b, Sum.inl (v .set i) = (Sum.inl a : U ⊕ Cl) ∧
+      Sum.inl (v .set j) = Sum.inl b ∧ N.mem a b) ↔ N.mem (v .set i) (v .set j)
+    constructor
+    · rintro ⟨a,b,ha,hb,hm⟩
+      exact (Sum.inl.inj ha).symm ▸ (Sum.inl.inj hb).symm ▸ hm
+    · intro hm
+      exact ⟨_,_,rfl,rfl,hm⟩
+  | classMem i j =>
+    rw [compileSource, readBinary, encodeVal_index, encodeVal_index]
+    change (∃ a b, Sum.inl (v .set i) = (Sum.inl a : U ⊕ Cl) ∧
+      Sum.inr (v .class j) = Sum.inr b ∧ N.inClass a b) ↔ N.inClass (v .set i) (v .class j)
+    constructor
+    · rintro ⟨a,b,ha,hb,hm⟩
+      exact (Sum.inl.inj ha).symm ▸ (Sum.inr.inj hb).symm ▸ hm
+    · intro hm
+      exact ⟨_,_,rfl,rfl,hm⟩
+  | conj p q hp hq => exact and_congr (hp v) (hq v)
+  | disj p q hp hq => exact or_congr (hp v) (hq v)
+  | imp p q hp hq => simpa [compileSource, ClassFormula.holds] using imp_congr (hp v) (hq v)
+  | iff p q hp hq => simpa [compileSource, ClassFormula.holds] using iff_congr (hp v) (hq v)
+  | neg p hp => simpa [compileSource, ClassFormula.holds] using not_congr (hp v)
+  | all s p ih =>
+    simp only [compileSource, Semiformula.eval_ball, readUnary, Matrix.cons_val_zero, ClassFormula.holds]
+    have guard (y : U ⊕ Cl) : hasSort s y ↔ ∃ x : N.domain s, y = embedSource s x := by
+      cases s <;> rfl
+    constructor
+    · intro h x
+      exact (ih (v.push x)).mp (encodeVal_push v x ▸ h _ ((guard _).mpr ⟨x,rfl⟩))
+    · intro h y hy
+      obtain ⟨x, rfl⟩ := (guard y).mp hy
+      exact encodeVal_push v x ▸ (ih (v.push x)).mpr (h x)
+  | ex s p ih =>
+    simp only [compileSource, Semiformula.eval_bexs, readUnary, Matrix.cons_val_zero, ClassFormula.holds]
+    have guard (y : U ⊕ Cl) : hasSort s y ↔ ∃ x : N.domain s, y = embedSource s x := by
+      cases s <;> rfl
+    constructor
+    · rintro ⟨y, hy, h⟩
+      obtain ⟨x, rfl⟩ := (guard y).mp hy
+      exact ⟨x, (ih (v.push x)).mp (encodeVal_push v x ▸ h)⟩
+    · rintro ⟨x, h⟩
+      exact ⟨_, (guard _).mpr ⟨x,rfl⟩, encodeVal_push v x ▸ (ih (v.push x)).mpr h⟩
+
+/-- Soundness for the exact guarded KM and represented Global Choice theory. -/
+theorem source_consistent_of_model {U Cl : Type} (N : TwoSortedModel U Cl)
+    (hU : Nonempty U) (hA : ∀ p : ClassFormula [], Axiom p → p.holds N N.noParams) :
+    SourceConsistent := by
+  letI : Nonempty (U ⊕ Cl) := hU.map Sum.inl
+  letI := encodeSource N
+  letI : Tarski.Structure.Eq sourceLanguage (U ⊕ Cl) := ⟨fun _ _ => Iff.rfl⟩
+  letI : (U ⊕ Cl)↓[sourceLanguage] ⊧* sourceTheory := ⟨by
+    intro p hp
+    rcases hp with he | ⟨q,hq,rfl⟩
+    · exact models_theory_iff.mp (Tarski.Structure.Eq.models_eq sourceLanguage (U ⊕ Cl)) _ he
+    · apply models_iff.mpr
+      have h := (encodeSource_correct q N.noParams).mpr (hA q hq)
+      have e : encodeVal N.noParams = ![] := by
+        funext i
+        exact Fin.elim0 i
+      change Semiformula.Evalb ![] (compileSource q)
+      exact e ▸ h⟩
+  exact unprovable_of_countermodel (M := U ⊕ Cl) (T := sourceTheory) (fun h => models_iff.mp h)
+
+/-- The reverse interpretation followed by LK soundness. -/
+theorem source_consistency_of_operational_model {D : Type} {M : Paired.Structure D}
+    (T : Paired.OperationalTheory M) : SourceConsistent := by
+  obtain ⟨d, hd, h⟩ := Paired.operational_equi_interpretability.2 T
+  let N := (Paired.CoreRestriction.core T.toBaseTheory).quotientModel hd
+  have hA (p : ClassFormula []) (hp : Axiom p) : p.holds N N.noParams := (h p hp).1
+  obtain ⟨x, _⟩ := (axioms_iff.mp hA).1.empty
+  exact source_consistent_of_model N ⟨x⟩ hA
+
+/-- Source syntactic consistency is equivalent to existence of an
+operational paired model. The reverse syntactic implication additionally
+requires completeness of the paired natural-deduction calculus. -/
+theorem source_consistent_iff_operational_model :
+    SourceConsistent ↔
+      ∃ (D : Type) (M : Paired.Structure D), Paired.OperationalTheory M := by
+  constructor
+  · intro h
+    obtain ⟨_, _, _, T, hGC⟩ := source_model h
+    exact T.finite_tree_operational hGC
+  · rintro ⟨_, M, T⟩
+    exact source_consistency_of_operational_model (M := M) T
+
+end Mereology.KelleyMorse

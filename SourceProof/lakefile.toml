@@ -1,5 +1,5 @@
 name = "MereologySourceProof"
-defaultTargets = ["SourceCompleteness"]
+defaultTargets = ["SourceCompleteness", "PrivateLimitConsistency"]
 
 [[require]]
 name = "Foundation"
@@ -12,3 +12,7 @@ srcDir = ".generated"
 
 [[lean_lib]]
 name = "SourceCompleteness"
+
+[[lean_lib]]
+name = "PrivateLimitConsistency"
+roots = ["PrivateLimitConsistency", "PrivateLimitSourceConsistency", "PrivateLimitFullConsistency"]
