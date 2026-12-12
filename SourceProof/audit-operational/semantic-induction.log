@@ -1,0 +1,1 @@
+'Mereology.AmbientProfileTrees.induction_below_omega' depends on axioms: [propext, Classical.choice, Quot.sound]

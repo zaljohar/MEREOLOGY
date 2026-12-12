@@ -9,3 +9,4 @@ theorem full (h : KelleyMorse.SourceConsistent) :
 
 #print axioms full
 end SourceAudit
+#print axioms Mereology.KelleyMorse.finite_tree_operational_relative_consistency

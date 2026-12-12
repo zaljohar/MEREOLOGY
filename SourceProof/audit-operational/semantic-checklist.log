@@ -1,0 +1,76 @@
+Mereology.Paired.ClassPairInterpretation.translate_correct.{u, v} {U Cl : Type u} {D : Type v}
+  {N : Mereology.TwoSortedModel U Cl} {M : Mereology.Paired.Structure D}
+  (E : Mereology.Paired.ClassPairInterpretation N M) {Γ : List Mereology.Kind} (p : Mereology.Paired.Formula)
+  (v : ℕ → Mereology.ClassTemplate.Argument N Γ Mereology.Kind.class) (w : N.Valuation Γ) (d : ℕ → D)
+  (hv : ∀ (i : ℕ), (v i).read w = E.repr (d i)) : (E.translate v p).holds w ↔ Mereology.Paired.Formula.realize M d p
+Mereology.Paired.Formula.reindex_correct.{u} {D : Type u} (M : Mereology.Paired.Structure D) (r : ℕ → ℕ)
+  (hr : Function.Injective r) (f : Mereology.Paired.Formula) (v : ℕ → D) :
+  Mereology.Paired.Formula.realize M v (Mereology.Paired.Formula.reindex r f) ↔
+    Mereology.Paired.Formula.realize M (v ∘ r) f
+Mereology.Paired.reverseTranslate_correct.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (d : Mereology.Paired.CoreRestriction.Domain M) (p : Mereology.ClassFormula []) :
+  Mereology.Paired.Formula.realize M (Mereology.Paired.reverseTranslate d p).2
+      (Mereology.Paired.reverseTranslate d p).1 ↔
+    Mereology.ClassFormula.eval (Mereology.Paired.CoreRestriction.model M) d p Fin.elim0
+Mereology.KelleyMorse.axioms_iff.{u} {U Cl : Type u} {N : Mereology.TwoSortedModel U Cl} :
+  (∀ (p : Mereology.ClassFormula []),
+      Mereology.KelleyMorse.Axiom p → Mereology.ClassFormula.holds N p Mereology.TwoSortedModel.noParams) ↔
+    Mereology.KelleyMorse N ∧ N.GlobalChoice
+Mereology.Paired.OperationalAxiom.closed {p : Mereology.Paired.Formula} (h : Mereology.Paired.OperationalAxiom p)
+  (i : ℕ) : ¬Mereology.Paired.Formula.Free i p
+Mereology.Paired.realize_operationalNamingSentence.{u} {D : Type u} (M : Mereology.Paired.Structure D) (v : ℕ → D) :
+  Mereology.Paired.Formula.realize M v Mereology.Paired.operationalNamingSentence ↔ M.OperationalNaming
+Mereology.OperationalRudimentary.selector_bounded (op : Mereology.OperationalRudimentary.Operation) :
+  Mereology.OperationalRudimentary.Bounded (Mereology.OperationalRudimentary.selector op)
+Mereology.Paired.OperationalTheory.realize_axiom.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.OperationalTheory M) {p : Mereology.Paired.Formula} (h : Mereology.Paired.OperationalAxiom p)
+  (v : ℕ → D) : Mereology.Paired.Formula.realize M v p
+Mereology.Paired.CoreRestriction.core.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.BaseTheory M) : Mereology.Core (Mereology.Paired.CoreRestriction.model M)
+Mereology.Core.quotient_axioms.{u} {D : Type u} {M : Mereology.LanguageStructure D} (T : Mereology.Core M) {d : D}
+  (hd : M.Empty d) : Mereology.TwoSortedSetAxioms (T.quotientModel hd)
+Mereology.Paired.CoreRestriction.key_order_formula.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.OperationalTheory M) {d : Mereology.Paired.CoreRestriction.Domain M}
+  (hd : (Mereology.Paired.CoreRestriction.model M).Empty d) :
+  ∃ f v,
+    (∀ (q : D),
+        M.Atom q →
+          Mereology.Paired.Formula.realize M (Mereology.assign v 0 q) f →
+            ∃ (hv : Mereology.Paired.CoreRestriction.Valid M q),
+              (Mereology.Paired.CoreRestriction.model M).IsGraphCode d ⟨q, hv⟩) ∧
+      ∀ (q : Mereology.Paired.CoreRestriction.Domain M)
+        (hq : (Mereology.Paired.CoreRestriction.model M).IsGraphCode d q),
+        Mereology.Paired.Formula.realize M (Mereology.assign v 0 ↑q) f ↔
+          ∃ X Y,
+            (Mereology.Paired.CoreRestriction.N✝ T hd).OrderedPair (⋯.mkSet hd q hq) X Y ∧
+              Mereology.Paired.CoreRestriction.KeyLess T hd X Y
+Mereology.Paired.CoreRestriction.represented_key_order.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.OperationalTheory M) {d : Mereology.Paired.CoreRestriction.Domain M}
+  (hd : (Mereology.Paired.CoreRestriction.model M).Empty d) :
+  ∃ R,
+    (∀ (x : ⋯.Sets hd), R.domain x) ∧ ∀ (x y : ⋯.Sets hd), R.lt x y ↔ Mereology.Paired.CoreRestriction.KeyLess T hd x y
+Mereology.Paired.CoreRestriction.quotient_globalChoice.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.OperationalTheory M) {d : Mereology.Paired.CoreRestriction.Domain M}
+  (hd : (Mereology.Paired.CoreRestriction.model M).Empty d) : (⋯.quotientModel hd).GlobalChoice
+Mereology.Paired.operational_equi_interpretability.{u} : Mereology.Paired.OperationalEquiInterpretability
+Mereology.Paired.OperationalTheory.least_selected_label.{u} {D : Type u} {M : Mereology.Paired.Structure D}
+  (T : Mereology.Paired.OperationalTheory M) (f : Mereology.Paired.Formula) (v : ℕ → D)
+  (h : ∃ a x, M.labels a x ∧ Mereology.Paired.Formula.realize M (Mereology.assign v 0 a) f) :
+  ∃ k a x,
+    Mereology.Paired.NameKey.Output M k x ∧
+      M.labels a x ∧
+        Mereology.Paired.Formula.realize M (Mereology.assign v 0 a) f ∧
+          ∀ (j : Mereology.Paired.NameKey D) (b y : D),
+            Mereology.Paired.NameKey.Output M j y →
+              M.labels b y →
+                Mereology.Paired.Formula.realize M (Mereology.assign v 0 b) f →
+                  j = k ∧ b = a ∨ Mereology.Paired.NameKey.Lt M k j
+Mereology.SetLikeClassOrder.hasType.{u} {U Cl : Type u} {N : Mereology.TwoSortedModel U Cl}
+  (R : Mereology.SetLikeClassOrder N) (T : Mereology.TwoSortedSetAxioms N) (a : U) (ha : R.domain a) :
+  ∃ i, R.HasType a i
+'SourceAudit.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mereology.KelleyMorse.finite_tree_operational_relative_consistency (h : Mereology.KelleyMorse.SourceConsistent) :
+  Mereology.Paired.SyntacticallyConsistent Mereology.Paired.OperationalAxiom
+'Mereology.KelleyMorse.finite_tree_operational_relative_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

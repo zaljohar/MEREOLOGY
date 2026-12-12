@@ -1,0 +1,7 @@
+'Mereology.Paired.CoreRestriction.key_order_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.CoreRestriction.represented_key_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.CoreRestriction.quotient_globalChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.reverseTranslate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.operational_equi_interpretability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OperationalRudimentary.selector_bounded' does not depend on any axioms
+'Mereology.OperationalRudimentary.name_computes' depends on axioms: [propext, Classical.choice, Quot.sound]

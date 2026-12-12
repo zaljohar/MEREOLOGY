@@ -18,9 +18,19 @@ import Mereology.AmbientInstructionRows
 import Mereology.PairedProgram
 import Mereology.AmbientFiniteSatisfaction
 import Mereology.AmbientED
+import Mereology.OperationalNames
+import Mereology.OperationalSupports
 import Mereology.PairedSoundness
 import Mereology.PairedAxioms
+import Mereology.OperationalSentence
 import Mereology.KelleyMorseAxioms
+import Mereology.KMOperational
+import Mereology.OperationalChoice
+import Mereology.OperationalCoreRestriction
+import Mereology.RudimentaryGraphs
+import Mereology.OperationalRudimentary
+import Mereology.OperationalOrderChoice
+import Mereology.OperationalEquiInterpretability
 
 namespace Mereology.LanguageStructure
 

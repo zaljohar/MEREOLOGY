@@ -1,4 +1,4 @@
-import Mereology.PairedAxioms
+import Mereology.OperationalSentence
 import Mereology.KelleyMorseAxioms
 import Foundation.FirstOrder.LK.Completeness
 
@@ -175,6 +175,13 @@ theorem finite_tree_relative_consistency (h : SourceConsistent) :
     Paired.SyntacticallyConsistent Paired.Axiom := by
   obtain ⟨_, _, _, T, hGC⟩ := source_model h
   exact T.finite_tree_axiom_consistency hGC
+
+/-- The explicit source calculus proves relative consistency of the paired
+base plus the original four-operation ON. -/
+theorem finite_tree_operational_relative_consistency (h : SourceConsistent) :
+    Paired.SyntacticallyConsistent Paired.OperationalAxiom := by
+  obtain ⟨_, _, _, T, hGC⟩ := source_model h
+  exact T.finite_tree_operational_consistency hGC
 
 end Mereology.KelleyMorse
 

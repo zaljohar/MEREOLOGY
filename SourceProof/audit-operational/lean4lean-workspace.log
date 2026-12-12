@@ -1,0 +1,22 @@
+[anonymous]:thmDecl Mereology.Interpretation.setEquality._proof_1: lean4lean took 13844
+[anonymous]:thmDecl Mereology.Interpretation.setMembership._proof_1: lean4lean took 17654
+[anonymous]:thmDecl Mereology.Interpretation.setDomain._proof_1: lean4lean took 4925
+[anonymous]:thmDecl Mereology.Interpretation.classDomain._proof_1: lean4lean took 23785
+[anonymous]:thmDecl _private.Mereology.CofinalLimits.0.Mereology.Core.endpoint_all: lean4lean took 1137
+[anonymous]:thmDecl Mereology.Core.cofinal_limits: lean4lean took 1146
+[anonymous]:thmDecl Mereology.Core.bisim_symm: lean4lean took 1579
+[anonymous]:thmDecl Mereology.Core.bisim_trans: lean4lean took 2331
+[anonymous]:thmDecl _private.Mereology.OperationalQuotientOrder.0.Mereology.Paired.CoreRestriction.equivalent_selection: lean4lean took 27033
+[anonymous]:thmDecl Mereology.Core.new_root: lean4lean took 2816
+[anonymous]:thmDecl Mereology.Core.collect_bounded_graph_family: lean4lean took 24081
+[anonymous]:defnDecl Mereology.SchemaTemplates.edge: lean4lean took 2226
+[anonymous]:defnDecl Mereology.SchemaTemplates.graphName: lean4lean took 13839
+[anonymous]:defnDecl Mereology.SchemaTemplates.graph: lean4lean took 4320
+[anonymous]:thmDecl Mereology.Core.graph_foundation: lean4lean took 8996
+[anonymous]:thmDecl Mereology.Core.graph_extensionality: lean4lean took 8610
+[anonymous]:thmDecl Mereology.Core.graph_union: lean4lean took 1440
+[anonymous]:thmDecl _private.Mereology.GraphPower.0.Mereology.Core.attach_layer: lean4lean took 2796
+[anonymous]:thmDecl Mereology.Core.graph_power: lean4lean took 15160
+[anonymous]:thmDecl _private.Mereology.OperationalBoundedClasses.0.Mereology.Paired.CoreRestriction.class_selection: lean4lean took 4525
+[anonymous]:thmDecl _private.Mereology.OperationalQuotientOrder.0.Mereology.Paired.CoreRestriction.class_selection: lean4lean took 4857
+checked 10876 declarations

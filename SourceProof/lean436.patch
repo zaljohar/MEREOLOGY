@@ -9,9 +9,10 @@
  
 --- a/Mereology/AmbientED.lean
 +++ b/Mereology/AmbientED.lean
-@@ -1,5 +1,7 @@
+@@ -1,6 +1,8 @@
  import Mereology.AmbientFiniteSatisfaction
  import Mereology.AmbientTreeNames
+ import Mereology.OperationalNames
 +
 +set_option backward.isDefEq.respectTransparency false
  
