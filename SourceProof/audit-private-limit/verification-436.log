@@ -1,0 +1,15 @@
+'Mereology.Paired.PrivateLimit.equi_interpretability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.finite_tree_privateLimit_relative_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.KelleyMorse.source_consistent_of_privateLimit_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.KelleyMorse.source_consistent_iff_privateLimit_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.KelleyMorse.source_consistent_of_privateLimit_axiomModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.Paired.model_of_syntacticallyConsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.privateLimit_equiconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]

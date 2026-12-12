@@ -1,0 +1,34 @@
+'Mereology.Paired.realize_homogeneitySentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.realize_privateLimitNamingSentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimitAxiom.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimitTheory.realize_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimitTheory.consistent_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.OrdinalStages.privateLimitRule_homogeneity' does not depend on any axioms
+'Mereology.OrdinalStages.privateLimitRule_tag_read' does not depend on any axioms
+'Mereology.Paired.BaseTheory.privateLimitRead_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimit.least_selected_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimit.QuotientOrder.key_order_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.Paired.PrivateLimit.QuotientOrder.represented_key_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.Paired.PrivateLimit.QuotientOrder.quotient_globalChoice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.Paired.PrivateLimit.reverse_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.limitSpread_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.limitSpread_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.limitSpread_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientOrdinalPairing.limitSpreadGraph_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.ReverseGlobalChoice.limitTags_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientProfileTrees.privateLimit_tree_homogeneity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.AmbientProfileTrees.every_profile_privateLimit_name' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mereology.KelleyMorse.finite_tree_privateLimit_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.KelleyMorse.finite_tree_privateLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.PrivateLimit.equi_interpretability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.baseTheory_of_realize_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.privateLimitTheory_of_realize_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.model_of_syntacticallyConsistent' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+✔ [121/133] Built Mereology.PairedCompleteness.Structural (4.1s)
+✔ [122/133] Built Mereology.PairedCompleteness.Henkin (5.5s)
+✔ [123/133] Built Mereology.PairedCompleteness.ClosureTransfer (3.0s)
+✔ [124/133] Built Mereology.PairedCompleteness.Regular (3.3s)
+✔ [125/133] Built Mereology.PairedCompleteness.RestrictedModel (3.8s)
+✔ [126/133] Built Mereology.PairedCompleteness.ElementaryAlpha (4.9s)
+✔ [127/133] Built Mereology.PairedCompleteness.Saturation (4.3s)
+✔ [128/133] Built Mereology.PairedCompleteness.AlphaNormalization (5.7s)
+✔ [129/133] Built Mereology.PairedCompleteness.AtomicDiagram (3.9s)
+✔ [130/133] Built Mereology.PairedCompleteness.LogicalDiagram (3.0s)
+✔ [131/133] Built Mereology.PairedCompleteness (4.1s)
+✔ [132/133] Built Mereology (2.3s)
+Build completed successfully (133 jobs).

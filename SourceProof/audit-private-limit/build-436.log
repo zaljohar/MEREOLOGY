@@ -1,0 +1,489 @@
+⚠ [69/775] Replayed Mereology.HistorySetOperations
+warning: .generated/Mereology/HistorySetOperations.lean:78:6: syntax 'Lean.Parser.Tactic.rwaAtLegacyLocation' has been deprecated: use `rw [...] at ... <;> assumption` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [71/775] Replayed Mereology.ReverseClassModel
+warning: .generated/Mereology/ReverseClassModel.lean:82:0: Definition `historyPrinciples` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [83/775] Replayed Mereology.OrdinalPairing
+warning: .generated/Mereology/OrdinalPairing.lean:151:71: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/OrdinalPairing.lean:152:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/OrdinalPairing.lean:367:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/OrdinalPairing.lean:427:2: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [113/775] Replayed Mereology.AmbientTupleSyntax
+warning: .generated/Mereology/AmbientTupleSyntax.lean:150:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientTupleSyntax.lean:152:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [121/775] Replayed Mereology.AmbientInstructionRows
+warning: .generated/Mereology/AmbientInstructionRows.lean:318:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientInstructionRows.lean:323:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientInstructionRows.lean:528:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientInstructionRows.lean:528:45: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientInstructionRows.lean:532:15: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [123/775] Replayed Mereology.PairedProgram
+warning: .generated/Mereology/PairedProgram.lean:156:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedProgram.lean:156:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedProgram.lean:181:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedProgram.lean:182:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [129/775] Replayed Mereology.AmbientFiniteSatisfaction
+warning: .generated/Mereology/AmbientFiniteSatisfaction.lean:52:35: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientFiniteSatisfaction.lean:57:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientFiniteSatisfaction.lean:58:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [135/775] Replayed Mereology.AmbientED
+warning: .generated/Mereology/AmbientED.lean:143:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/AmbientED.lean:144:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [147/775] Replayed Mereology.PairedAxioms
+warning: .generated/Mereology/PairedAxioms.lean:372:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:372:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:376:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:376:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:380:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:380:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:385:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:385:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:389:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:389:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:393:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:393:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:397:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:397:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:401:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:401:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:405:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:405:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:410:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:410:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:414:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:414:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:418:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:418:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:422:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:422:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:426:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:426:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:430:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:430:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:434:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:434:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:438:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:438:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:444:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:444:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:450:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:450:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:460:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:460:2: `if_false` has been deprecated: Use `ite_false` instead
+warning: .generated/Mereology/PairedAxioms.lean:468:2: `if_true` has been deprecated: Use `ite_true` instead
+warning: .generated/Mereology/PairedAxioms.lean:468:2: `if_false` has been deprecated: Use `ite_false` instead
+⚠ [155/775] Replayed Mereology.OperationalCoreRestriction
+warning: .generated/Mereology/OperationalCoreRestriction.lean:29:87: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: .generated/Mereology/OperationalCoreRestriction.lean:29:97: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [161/775] Replayed Mereology.OperationalNameOrder
+warning: .generated/Mereology/OperationalNameOrder.lean:310:55: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [163/775] Replayed Mereology.OperationalOrderChoice
+warning: .generated/Mereology/OperationalOrderChoice.lean:64:4: This simp argument is unused:
+  ClassTemplate.holds_fix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [completedEnumeration, ClassTemplate.holds_disj, ClassTemplate.holds_conj, ClassTemplate.holds_at1,
+    ClassTemplate.holds_at2, ClassTemplate.holds_neg, ClassTemplate.holds_ex, ClassTemplate.holds_classRelation,
+    ClassTemplate.holds_atom, ClassFormula.holds, ClassTemplate.val2, TwoSortedModel.Valuation.push,
+    TwoSortedModel.domain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: .generated/Mereology/OperationalOrderChoice.lean:64:28: This simp argument is unused:
+  ClassTemplate.holds_classRelation
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [completedEnumeration, ClassTemplate.holds_disj, ClassTemplate.holds_conj, ClassTemplate.holds_at1,
+    ClassTemplate.holds_at2, ClassTemplate.holds_neg, ClassTemplate.holds_ex, ClassTemplate.holds_fix,
+    ClassTemplate.holds_atom, ClassFormula.holds, ClassTemplate.val2, TwoSortedModel.Valuation.push,
+    TwoSortedModel.domain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: .generated/Mereology/OperationalOrderChoice.lean:64:62: This simp argument is unused:
+  ClassTemplate.holds_atom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [completedEnumeration, ClassTemplate.holds_disj, ClassTemplate.holds_conj, ClassTemplate.holds_at1,
+    ClassTemplate.holds_at2, ClassTemplate.holds_neg, ClassTemplate.holds_ex, ClassTemplate.holds_fix,
+    ClassTemplate.holds_classRelation, ClassFormula.holds, ClassTemplate.val2, TwoSortedModel.Valuation.push,
+    TwoSortedModel.domain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: .generated/Mereology/OperationalOrderChoice.lean:65:4: This simp argument is unused:
+  ClassFormula.holds
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [completedEnumeration, ClassTemplate.holds_disj, ClassTemplate.holds_conj, ClassTemplate.holds_at1,
+    ClassTemplate.holds_at2, ClassTemplate.holds_neg, ClassTemplate.holds_ex, ClassTemplate.holds_fix,
+    ClassTemplate.holds_classRelation, ClassTemplate.holds_atom, ClassTemplate.val2, TwoSortedModel.Valuation.push,
+    TwoSortedModel.domain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [171/775] Replayed Mereology.OperationalGraphCompile
+warning: .generated/Mereology/OperationalGraphCompile.lean:104:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [173/775] Replayed Mereology.OperationalComparisonFormula
+warning: .generated/Mereology/OperationalComparisonFormula.lean:299:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/OperationalComparisonFormula.lean:299:30: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: .generated/Mereology/OperationalComparisonFormula.lean:401:22: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [2295/2344] Replayed SourceCompleteness
+warning: SourceCompleteness.lean:225:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SourceCompleteness.lean:285:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SourceCompleteness.lean:286:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SourceCompleteness.lean:287:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SourceCompleteness.lean:288:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2300/2344] Replayed Mereology.PrivateLimitNameOrder
+warning: .generated/Mereology/PrivateLimitNameOrder.lean:91:55: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [2304/2344] Replayed Mereology.PrivateLimitComparisonFormula
+warning: .generated/Mereology/PrivateLimitComparisonFormula.lean:301:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PrivateLimitComparisonFormula.lean:301:30: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: .generated/Mereology/PrivateLimitComparisonFormula.lean:403:22: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [2322/2344] Replayed Mereology.PairedCompleteness.Henkin
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:31:36: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:34:12: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:35:12: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:37:10: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:65:31: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:66:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/Henkin.lean:154:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2326/2344] Replayed Mereology.PairedCompleteness.Regular
+warning: .generated/Mereology/PairedCompleteness/Regular.lean:56:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/Regular.lean:64:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2328/2344] Replayed Mereology.PairedCompleteness.AlphaNormalization
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:211:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:243:22: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:246:17: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:247:17: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:251:12: `Nat.lt.step` has been deprecated: Use `Nat.lt_succ_of_lt` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.step` to `Nat.lt_succ_of_lt x`).
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵l̵t̵.̵s̵t̵e̵p̵N̲a̲t̲.̲l̲t̲_̲s̲u̲c̲c̲_̲o̲f̲_̲l̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:268:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AlphaNormalization.lean:270:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2330/2344] Replayed Mereology.PairedCompleteness.Saturation
+warning: .generated/Mereology/PairedCompleteness/Saturation.lean:119:13: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/Saturation.lean:130:13: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2336/2344] Built Mereology.PairedCompleteness.AtomicDiagram (1.8s)
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:20:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:20:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:20:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:27:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:27:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:27:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:106:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:106:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:106:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:115:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:115:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:115:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:152:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:152:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:152:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:152:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:158:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:158:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:158:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:158:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:164:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:164:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:164:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/AtomicDiagram.lean:164:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2338/2344] Built Mereology.PairedCompleteness.LogicalDiagram (1.7s)
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:60:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:60:30: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:60:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:84:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:84:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: .generated/Mereology/PairedCompleteness/LogicalDiagram.lean:84:43: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [2340/2344] Built Mereology.PairedCompleteness (874ms)
+warning: .generated/Mereology/PairedCompleteness.lean:15:0: Definition `acceptedDiagram` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+✔ [2342/2344] Built PrivateLimitFullConsistency (1.9s)
+Build completed successfully (2344 jobs).

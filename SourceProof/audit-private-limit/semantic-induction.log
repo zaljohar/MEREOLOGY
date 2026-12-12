@@ -1,0 +1,33 @@
+/workspace/work/private-limit-integration/FiniteTreeInduction.lean:72:48: warning: This simp argument is unused:
+  ClassTemplate.holds_fix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, below, ClassTemplate.holds_conj, ClassTemplate.holds_atom, ClassFormula.holds,
+    ClassTemplate.holds_neg, val1, TwoSortedModel.Valuation.push]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/work/private-limit-integration/FiniteTreeInduction.lean:72:72: warning: This simp argument is unused:
+  ClassTemplate.holds_atom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, below, ClassTemplate.holds_conj, ClassTemplate.holds_fix, ClassFormula.holds,
+    ClassTemplate.holds_neg, val1, TwoSortedModel.Valuation.push]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/work/private-limit-integration/FiniteTreeInduction.lean:73:6: warning: This simp argument is unused:
+  ClassFormula.holds
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, below, ClassTemplate.holds_conj, ClassTemplate.holds_fix, ClassTemplate.holds_atom,
+    ClassTemplate.holds_neg, val1, TwoSortedModel.Valuation.push]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/work/private-limit-integration/FiniteTreeInduction.lean:73:54: warning: This simp argument is unused:
+  TwoSortedModel.Valuation.push
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, below, ClassTemplate.holds_conj, ClassTemplate.holds_fix, ClassTemplate.holds_atom,
+    ClassFormula.holds, ClassTemplate.holds_neg, val1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Mereology.AmbientProfileTrees.induction_below_omega' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,94 @@
+Mereology.Paired.ClassPairInterpretation.translate_correct.{u, v} {U Cl : Type u} {D : Type v} {N : TwoSortedModel U Cl}
+  {M : Paired.Structure D} (E : Paired.ClassPairInterpretation N M) {Γ : List Kind} (p : Paired.Formula)
+  (v : ℕ → ClassTemplate.Argument N Γ Kind.class) (w : N.Valuation Γ) (d : ℕ → D)
+  (hv : ∀ (i : ℕ), (v i).read w = E.repr (d i)) : (E.translate v p).holds w ↔ Paired.Formula.realize M d p
+Mereology.Paired.Formula.reindex_correct.{u} {D : Type u} (M : Paired.Structure D) (r : ℕ → ℕ)
+  (hr : Function.Injective r) (f : Paired.Formula) (v : ℕ → D) :
+  Paired.Formula.realize M v (Paired.Formula.reindex r f) ↔ Paired.Formula.realize M (v ∘ r) f
+Mereology.Paired.reverseTranslate_correct.{u} {D : Type u} {M : Paired.Structure D}
+  (d : Paired.CoreRestriction.Domain M) (p : ClassFormula []) :
+  Paired.Formula.realize M (Paired.reverseTranslate d p).2 (Paired.reverseTranslate d p).1 ↔
+    ClassFormula.eval (Paired.CoreRestriction.model M) d p Fin.elim0
+Mereology.KelleyMorse.axioms_iff.{u} {U Cl : Type u} {N : TwoSortedModel U Cl} :
+  (∀ (p : ClassFormula []), KelleyMorse.Axiom p → ClassFormula.holds N p TwoSortedModel.noParams) ↔
+    KelleyMorse N ∧ N.GlobalChoice
+Mereology.Paired.PrivateLimitAxiom.closed {p : Paired.Formula} (h : Paired.PrivateLimitAxiom p) (i : ℕ) :
+  ¬Paired.Formula.Free i p
+Mereology.Paired.realize_homogeneitySentence.{u} {D : Type u} (M : Paired.Structure D) (v : ℕ → D) :
+  Paired.Formula.realize M v Paired.homogeneitySentence ↔ M.Homogeneity
+Mereology.Paired.realize_privateLimitNamingSentence.{u} {D : Type u} (M : Paired.Structure D) (v : ℕ → D) :
+  Paired.Formula.realize M v Paired.privateLimitNamingSentence ↔ M.PrivateLimitNaming
+Mereology.OrdinalStages.privateLimitRule_homogeneity.{u, v} {I : Type u} {U : Type v} {O : OrdinalFrame I}
+  (C : PayloadCodes I U O) (S : OrdinalStages.PrivateLimitStages U O) {earlier : PotentialLabel I U → Prop} {i b : I}
+  {p r : U} (hp : OrdinalStages.PrivateLimitRule C S earlier i p) (hr : OrdinalStages.PrivateLimitRule C S earlier i r)
+  (hne : ∃ q, C.mem q p) (hgrade : ∀ (q : PotentialLabel I U), C.mem q p → q.1 = b) (q : PotentialLabel I U) :
+  C.mem q r → q.1 = b
+Mereology.OrdinalStages.privateLimitRule_tag_read.{u, v} {I : Type u} {U : Type v} {O : OrdinalFrame I}
+  (C : PayloadCodes I U O) (S : OrdinalStages.PrivateLimitStages U O) {earlier : PotentialLabel I U → Prop}
+  {x y : PotentialLabel I U} {p : U} (hr : OrdinalStages.PrivateLimitRule C S earlier (S.tag x) p) (hne : y ≠ C.root)
+  (hy : O.lt y.1 (S.tag x)) (hroot : C.mem C.root p) (hmem : C.mem y p)
+  (honly : ∀ (q : PotentialLabel I U), C.mem q p → q = C.root ∨ q = y) : y = x
+Mereology.Paired.PrivateLimitTheory.realize_axiom.{u} {D : Type u} {M : Paired.Structure D}
+  (T : Paired.PrivateLimitTheory M) {p : Paired.Formula} (h : Paired.PrivateLimitAxiom p) (v : ℕ → D) :
+  Paired.Formula.realize M v p
+Mereology.Paired.CoreRestriction.core.{u} {D : Type u} {M : Paired.Structure D} (T : Paired.BaseTheory M) :
+  Core (Paired.CoreRestriction.model M)
+Mereology.Core.quotient_axioms.{u} {D : Type u} {M : LanguageStructure D} (T : Core M) {d : D} (hd : M.Empty d) :
+  TwoSortedSetAxioms (T.quotientModel hd)
+Mereology.KelleyMorse.finite_tree_privateLimit_translates.{u} {U Cl : Type u} {N : TwoSortedModel U Cl}
+  (T : KelleyMorse N) (hGC : N.GlobalChoice) :
+  ∃ D M I,
+    Paired.PrivateLimitTheory M ∧
+      ∀ (p : Paired.Formula),
+        Paired.PrivateLimitAxiom p →
+          ∀ (v : ℕ → D), (I.translate (fun i => Sum.inr (I.repr (v i))) p).holds TwoSortedModel.noParams
+Mereology.Paired.PrivateLimit.QuotientOrder.represented_key_order.{u} {D : Type u} {M : Paired.Structure D}
+  (T : Paired.PrivateLimitTheory M) {d : Paired.CoreRestriction.Domain M}
+  (hd : (Paired.CoreRestriction.model M).Empty d) :
+  ∃ R,
+    (∀ (x : ⋯.Sets hd), R.domain x) ∧ ∀ (x y : ⋯.Sets hd), R.lt x y ↔ Paired.PrivateLimit.QuotientOrder.KeyLess T hd x y
+Mereology.Paired.PrivateLimit.QuotientOrder.quotient_globalChoice.{u} {D : Type u} {M : Paired.Structure D}
+  (T : Paired.PrivateLimitTheory M) {d : Paired.CoreRestriction.Domain M}
+  (hd : (Paired.CoreRestriction.model M).Empty d) : (⋯.quotientModel hd).GlobalChoice
+Mereology.Paired.PrivateLimit.reverse_interpretation.{u} {D : Type u} {M : Paired.Structure D}
+  (T : Paired.PrivateLimitTheory M) :
+  ∃ d,
+    ∃ (hd : (Paired.CoreRestriction.model M).Empty d),
+      have N := ⋯.quotientModel hd;
+      ∀ (p : ClassFormula []),
+        KelleyMorse.Axiom p →
+          ClassFormula.holds N p TwoSortedModel.noParams ∧
+            Paired.Formula.realize M (Paired.reverseTranslate d p).2 (Paired.reverseTranslate d p).1
+Mereology.Paired.PrivateLimit.equi_interpretability.{u} : Paired.PrivateLimit.EquiInterpretability
+Mereology.HistoryAlgebra.history_exists.{u, v} {I : Type u} {U : Type v} {O : OrdinalFrame I} {C : PayloadCodes I U O}
+  (A : HistoryAlgebra C) (S : PrivateStages U O) (P : A.HistoryPrinciples S) (i : I) :
+  Mereology.ExistsUnique fun h => A.Good S i h
+Mereology.RepresentedHistories.admittedClass.{u} {U Cl : Type u} {N : TwoSortedModel U Cl} (T : TwoSortedSetAxioms N)
+  (E : RepresentedCoding) (S : RepresentedTags T E) :
+  ∃ c, ∀ (q : N.Ordinal × U), N.inClass (E.encode q) c ↔ (RepresentedHistories.hierarchy T E S).admitted q
+Mereology.Paired.PrivateLimit.least_selected_label.{u} {D : Type u} {M : Paired.Structure D}
+  (T : Paired.PrivateLimitTheory M) (f : Paired.Formula) (v : ℕ → D)
+  (h : ∃ a x, M.labels a x ∧ Paired.Formula.realize M (assign v 0 a) f) :
+  ∃ k a x,
+    Paired.PrivateLimit.Output M k x ∧
+      M.labels a x ∧
+        Paired.Formula.realize M (assign v 0 a) f ∧
+          ∀ (j : Paired.NameKey D) (b y : D),
+            Paired.PrivateLimit.Output M j y →
+              M.labels b y → Paired.Formula.realize M (assign v 0 b) f → j = k ∧ b = a ∨ Paired.NameKey.Lt M k j
+Mereology.SetLikeClassOrder.hasType.{u} {U Cl : Type u} {N : TwoSortedModel U Cl} (R : SetLikeClassOrder N)
+  (T : TwoSortedSetAxioms N) (a : U) (ha : R.domain a) : ∃ i, R.HasType a i
+'SourceAudit.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mereology.KelleyMorse.finite_tree_privateLimit_relative_consistency (h : KelleyMorse.SourceConsistent) :
+  Paired.SyntacticallyConsistent Paired.PrivateLimitAxiom
+Mereology.Paired.model_of_syntacticallyConsistent {Ax : Paired.Formula → Prop}
+  (initial : Paired.SyntacticallyConsistent Ax)
+  (hClosed : ∀ (f : Paired.Formula), Ax f → ∀ (i : ℕ), ¬Paired.Formula.Free i f) :
+  ∃ D M, Nonempty D ∧ ∀ (p : Paired.Formula), Ax p → ∀ (v : ℕ → D), Paired.Formula.realize M v p
+Mereology.KelleyMorse.source_consistent_of_privateLimit_axiomModel {D : Type} {M : Paired.Structure D}
+  (hne : Nonempty D)
+  (h : ∀ (p : Paired.Formula), Paired.PrivateLimitAxiom p → ∀ (v : ℕ → D), Paired.Formula.realize M v p) :
+  KelleyMorse.SourceConsistent
+Mereology.KelleyMorse.privateLimit_equiconsistent :
+  KelleyMorse.SourceConsistent ↔ Paired.SyntacticallyConsistent Paired.PrivateLimitAxiom
+'Mereology.KelleyMorse.privateLimit_equiconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]

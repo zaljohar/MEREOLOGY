@@ -1,0 +1,2 @@
+'Mereology.Paired.baseTheory_of_realize_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mereology.Paired.privateLimitTheory_of_realize_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
