@@ -12,7 +12,7 @@ The finite-tree construction validates the full first-order axiom presentation, 
 
 **Language.** Write $\boxed{\mathsf{MT}_{\mathrm{pair}}}$ for the paired theory. It uses classical first-order logic with equality on one nonempty carrier. The nonlogical primitives are binary parthood $x\sqsubseteq y$, binary labeling $L(a,X)$, and the ternary ordered-pair graph $P(a,b,c)$. Upper-case variables range over the same carrier. Membership and type are defined.
 
-**Conventions.** Open axiom instances are universally closed. Every scheme uses formulas of the full paired language with arbitrary finite tuples of object parameters and fresh witnesses. The assertion $\operatorname{Con}(T)$ means external syntactic consistency. A represented class is an element of the ambient class sort. Finiteness of tree codes is internal to the ambient set sort.
+**Conventions.** Open axiom instances are universally closed. Every scheme uses formulas of the full paired language with arbitrary finite tuples of object parameters and fresh witnesses. The assertion $\mathrm{Con}(T)$ means external syntactic consistency. A represented class is an element of the ambient class sort. Finiteness of tree codes is internal to the ambient set sort.
 
 **Atoms, sets, and types.** Write $\mathsf{AP}(a,X)$ for $\mathsf{Atom}(a)\land a\sqsubseteq X$. Define
 
@@ -134,7 +134,7 @@ $$\forall a,b,c\;(P(a,b,c)\to\neg\mathsf{InSet}(c)).$$
 
 ### Comprehension and Size {#comprehension-and-size .unnumbered}
 
-Write $\operatorname{Ext}_{\varphi}(Y,\bar p)
+Write $\mathrm{Ext}_{\varphi}(Y,\bar p)
 \iff\forall x\,(x\in Y\leftrightarrow\varphi(x,\bar p))$.
 
 **Atomic Comprehension ($\mathsf{AC}$).** A formula with an atomic realization has a fusion of exactly the atoms satisfying it.
@@ -149,7 +149,7 @@ $$\begin{aligned}
 $$\begin{aligned}
 \forall\bar p\;\bigl(&[\exists e\,(\mathsf{Empty}(e)\land
       \forall x\,(\varphi(x,\bar p)\to\mathsf{HasType}(x,e)))]\\
- &\to\exists Y\,(\mathsf{Set}(Y)\land\operatorname{Ext}_{\varphi}(Y,\bar p))\bigr).
+ &\to\exists Y\,(\mathsf{Set}(Y)\land\mathrm{Ext}_{\varphi}(Y,\bar p))\bigr).
 \end{aligned}$$
 
 **Limit Comprehension ($\mathsf{LC}$).** A nonempty selection with types strictly cofinal below an empty atom $e$ has a representative of type $e$.
@@ -161,7 +161,7 @@ $$\begin{aligned}
                 \exists b\,(\mathsf{HasType}(x,b)\land b\prec e)\bigr)\\
  &{}\land\forall a\,\bigl(a\prec e\to\exists x,b\,
        (\varphi(x,\bar p)\land\mathsf{HasType}(x,b)\land a\prec b\land b\prec e)\bigr)\\
- &\to\exists Y\,(\mathsf{HasType}(Y,e)\land\operatorname{Ext}_{\varphi}(Y,\bar p))\bigr].
+ &\to\exists Y\,(\mathsf{HasType}(Y,e)\land\mathrm{Ext}_{\varphi}(Y,\bar p))\bigr].
 \end{aligned}$$
 
 **Size ($\mathsf{Size}$).** For a definable function on the members of a set whose values are types, there is a strict type bound.
@@ -192,14 +192,14 @@ $$\begin{aligned}
 A closed aggregate contains the base atoms and closes its atomic parts under pairing.
 
 $$\begin{aligned}
-\operatorname{Base}_t(a)
+\mathrm{Base}_t(a)
  &\iff (\mathsf{Type}(a)\land a\prec t)\lor
    \exists X,e\,(L(a,X)\land\mathsf{HasType}(X,e)\land e\prec t),\\
-\operatorname{Closed}_t(Z)
- &\iff \forall a\,(\operatorname{Base}_t(a)\to\mathsf{AP}(a,Z))\\
+\mathrm{Closed}_t(Z)
+ &\iff \forall a\,(\mathrm{Base}_t(a)\to\mathsf{AP}(a,Z))\\
  &\quad{}\land\forall a,b,c\,((\mathsf{AP}(a,Z)\land\mathsf{AP}(b,Z)\land P(a,b,c))\to\mathsf{AP}(c,Z)),\\
 \mathsf{Stage}_t(Y)&\iff\forall a\,\bigl(\mathsf{AP}(a,Y)\to
-        (\mathsf{Atom}(a)\land\forall Z\,(\operatorname{Closed}_t(Z)\to\mathsf{AP}(a,Z)))\bigr).
+        (\mathsf{Atom}(a)\land\forall Z\,(\mathrm{Closed}_t(Z)\to\mathsf{AP}(a,Z)))\bigr).
 \end{aligned}$$ The edge relation reads a pair atom as a directed edge. The decoder gives a bijective correspondence between the codes in $I$ and stage aggregates.
 
 $$\begin{aligned}
@@ -288,19 +288,19 @@ J(F,r,m,Q)\iff\mathsf{AP}(z,Q)\land\bigwedge_{\ell=0}^{6}\forall i,q,s,R,\bar a\
 
 1.  Every label atom occurs in a set. Pair values are empty atoms outside all sets. The empty atoms occurring in sets are the type atoms.
 
-2.  Kelley--Morse with a represented ordinal enumeration interprets the finite-tree construction using the enumeration as an admissible parameter. The checked syntactic implication is $\operatorname{Con}(\mathsf{KM}_{\mathrm{GC}})\Rightarrow\operatorname{Con}(\mathsf{MT}_{\mathrm{pair}})$.
+2.  Kelley--Morse with a represented ordinal enumeration interprets the finite-tree construction using the enumeration as an admissible parameter. The checked syntactic implication is $\mathrm{Con}(\mathsf{KM}_{\mathrm{GC}})\Rightarrow\mathrm{Con}(\mathsf{MT}_{\mathrm{pair}})$.
 
 3.  A definable restriction of $\mathsf{MT}_{\mathrm{pair}}$ interprets the original two-relation core. Its graph quotient interprets $\mathsf{KM}$. A published inner-model theorem yields the reverse consistency implication. The scope of the interpretation comparison is given in Section [6](#sec:compare){reference-type="ref" reference="sec:compare"}.
 
 ## Proof of relative consistency
 
-Write $\mathsf{KM}$ for the two-sorted theory with ZF in the set sort, class extensionality, impredicative class comprehension, and class replacement for represented functions on a set. In $\mathsf{KM}_{\mathrm{GC}}$ add a represented class bijection $g:\operatorname{Ord}\to V$. This is the form of Global Choice in the Lean source. Write $G(\alpha,x)$ for the incidence of the ordered pair $\langle\alpha,x\rangle$ in the represented class $G$. The source extension is
+Write $\mathsf{KM}$ for the two-sorted theory with ZF in the set sort, class extensionality, impredicative class comprehension, and class replacement for represented functions on a set. In $\mathsf{KM}_{\mathrm{GC}}$ add a represented class bijection $g:\mathrm{Ord}\to V$. This is the form of Global Choice in the Lean source. Write $G(\alpha,x)$ for the incidence of the ordered pair $\langle\alpha,x\rangle$ in the represented class $G$. The source extension is
 
 $$\boxed{\mathsf{KM}_{\mathrm{GC}}=\mathsf{KM}+\mathsf{GC}}
 \qquad
 (\mathsf{GC})\quad
-\exists G\,\bigl[(\forall\alpha\in\operatorname{Ord}\;\exists!x\;G(\alpha,x))
- \land(\forall x\;\exists!\alpha\in\operatorname{Ord}\;G(\alpha,x))\bigr].$$
+\exists G\,\bigl[(\forall\alpha\in\mathrm{Ord}\;\exists!x\;G(\alpha,x))
+ \land(\forall x\;\exists!\alpha\in\mathrm{Ord}\;G(\alpha,x))\bigr].$$
 
 ::: theorem
 **Theorem 1** (Finite-tree construction). *Every model of $\mathsf{KM}_{\mathrm{GC}}$ gives a model of $\mathsf{MT}_{\mathrm{pair}}$, including ED. In the metatheory,
@@ -324,14 +324,14 @@ $$\forall N\,\bigl(N\models\mathsf{KM}_{\mathrm{GC}}\to
 
 The coding uses $g$ to index payload sets and a maximum-first ordering of pairs of ordinals to index potential profiles. Spacing these indices and taking successors gives the private grades. At each successor ordinary payloads are bounded by the powerset of the preceding level, and a private grade adds at most one more profile. At a limit the union of previous levels, as given by a set-coded history, bounds the payloads by its powerset. The represented-history construction gives a unique history through each ordinal. Restricting a history to a smaller ordinal preserves its recursion rule, so uniqueness makes the histories agree on overlaps. Impredicative comprehension applied to the history predicate gives the represented class of admitted profiles. Thus each exact level and each bounded union of levels is a set in the source model. This is the coded recursion of `OrdinalStages`, `RepresentedHistories`, and `ReverseGlobalChoice` [1].
 
-**Trees and aggregates.** Take separate tagged leaf codes $m_\alpha$ for the ordinal markers and $\ell_q$ for admitted profiles, and a disjoint, injective ordered branch constructor $\operatorname{node}(s,t)$. A tree code has a source-finite construction list, each branch using two earlier entries. This defines a represented class $T$ using the admission predicate. Concatenate the lists for $s,t$ and append their branch to obtain closure under $\operatorname{node}$. By the last line of a construction list, every tree is a permitted leaf or a branch of two trees.
+**Trees and aggregates.** Take separate tagged leaf codes $m_\alpha$ for the ordinal markers and $\ell_q$ for admitted profiles, and a disjoint, injective ordered branch constructor $\mathrm{node}(s,t)$. A tree code has a source-finite construction list, each branch using two earlier entries. This defines a represented class $T$ using the admission predicate. Concatenate the lists for $s,t$ and append their branch to obtain closure under $\mathrm{node}$. By the last line of a construction list, every tree is a permitted leaf or a branch of two trees.
 
 Take the carrier to be the nonempty represented subclasses of $T$, with inclusion as parthood. Its atoms are exactly the singleton classes. The set aggregate and its label are
 
 $$X_q=\{m_\alpha\}\cup\{\ell_b:b\in p\},
 \qquad L(\{\ell_q\},X_q)\qquad(q=(\alpha,p)).$$ These supports are represented. The marker determines $\alpha$ and the label leaves determine $p$, so the labeling correspondence is injective in both directions. Set membership reads precisely $X_b\in X_q\iff b\in p$. Put
 
-$$P(\{s\},\{t\},\{\operatorname{node}(s,t)\}).$$ These inputs may already be branches. Disjoint coding gives totality on atoms, functionality, ordered identity, and atomicity. No branch belongs to a set support or labels a set. Every marker occurs in a set because the empty payload is admitted at every grade. Each $X_q$ has exactly one empty atom, namely $\{m_\alpha\}$. This proves revised restriction and the label axioms. A tree in the difference of two supports supplies a supplement by its singleton class, and nonemptiness supplies atomicity.
+$$P(\{s\},\{t\},\{\mathrm{node}(s,t)\}).$$ These inputs may already be branches. Disjoint coding gives totality on atoms, functionality, ordered identity, and atomicity. No branch belongs to a set support or labels a set. Every marker occurs in a set because the empty payload is admitted at every grade. Each $X_q$ has exactly one empty atom, namely $\{m_\alpha\}$. This proves revised restriction and the label axioms. A tree in the difference of two supports supplies a supplement by its singleton class, and nonemptiness supplies atomicity.
 
 **Descent.** Raw descent between markers strictly decreases the grade when followed from container to member, since every admitted payload uses earlier profiles. Its endpoints are markers. The tree order lemma identifies the strict order on marker atoms.
 
@@ -365,15 +365,15 @@ $$\mathsf{Decode}_t(I,B,u,Y)\ \Longrightarrow\
 :::
 
 ::: theorem
-**Theorem 2** (Syntactic implication). *$$\operatorname{Con}(\mathsf{KM}_{\mathrm{GC}})\ \Longrightarrow\ \operatorname{Con}(\mathsf{MT}_{\mathrm{pair}}).$$*
+**Theorem 2** (Syntactic implication). *$$\mathrm{Con}(\mathsf{KM}_{\mathrm{GC}})\ \Longrightarrow\ \mathrm{Con}(\mathsf{MT}_{\mathrm{pair}}).$$*
 :::
 
 ::: proof
 *Proof.* The proof factors through model existence and target soundness.
 
-$$\operatorname{Con}(\mathsf{KM}_{\mathrm{GC}})\ \Longrightarrow\
+$$\mathrm{Con}(\mathsf{KM}_{\mathrm{GC}})\ \Longrightarrow\
 \exists N\,(N\models\mathsf{KM}_{\mathrm{GC}})\ \Longrightarrow\
-\exists M\,(M\models\mathsf{MT}_{\mathrm{pair}})\ \Longrightarrow\ \operatorname{Con}(\mathsf{MT}_{\mathrm{pair}}).$$ The source axiom set uses a guarded single-sort translation of the set and class sorts into classical LK with equality. The translation preserves formula truth and recovers the two-sorted axioms, including full class comprehension. From source nonderivability, Foundation's first-order completeness theorem supplies an LK model, which decodes to a $\mathsf{KM}_{\mathrm{GC}}$ model. Apply the finite-tree construction. The target axiom set consists of the closed first-order sentences in Section 2 and the internal ED sentence in Section 3. The checked axiom compilation validates those sentences, including capture-free schema instances. Soundness of paired natural deduction with equality then rules out a derivation of falsum from those axioms. ◻
+\exists M\,(M\models\mathsf{MT}_{\mathrm{pair}})\ \Longrightarrow\ \mathrm{Con}(\mathsf{MT}_{\mathrm{pair}}).$$ The source axiom set uses a guarded single-sort translation of the set and class sorts into classical LK with equality. The translation preserves formula truth and recovers the two-sorted axioms, including full class comprehension. From source nonderivability, Foundation's first-order completeness theorem supplies an LK model, which decodes to a $\mathsf{KM}_{\mathrm{GC}}$ model. Apply the finite-tree construction. The target axiom set consists of the closed first-order sentences in Section 2 and the internal ED sentence in Section 3. The checked axiom compilation validates those sentences, including capture-free schema instances. Soundness of paired natural deduction with equality then rules out a derivation of falsum from those axioms. ◻
 :::
 
 ## The reverse interpretation and the scope of equivalence {#sec:compare}
@@ -412,13 +412,13 @@ The repository proves that these definitions validate the two-sorted Kelley--Mor
 ::: theorem
 **Theorem 5** (Reverse consistency implication). *Assuming the Marek--Mostowski inner-model theorem,
 
-$$\operatorname{Con}(\mathsf{MT}_{\mathrm{pair}})\ \Longrightarrow\ \operatorname{Con}(\mathsf{KM}_{\mathrm{GC}}).$$*
+$$\mathrm{Con}(\mathsf{MT}_{\mathrm{pair}})\ \Longrightarrow\ \mathrm{Con}(\mathsf{KM}_{\mathrm{GC}}).$$*
 :::
 
 ::: proof
-*Proof.* Start with $\operatorname{Con}(\mathsf{MT}_{\mathrm{pair}})$ and use ordinary first-order completeness for the displayed target sentences to obtain a model. The core interpretation and graph quotient give a $\mathsf{KM}$ model. The source's constructible universe $L$ is an inner model with a represented canonical set-like global well-order. The Marek--Mostowski inner-model theorem, in the form stated by Williams [2, Theorem 18], gives a class realization over $L$ satisfying $\mathsf{KM}$ and Global Choice. In that realization the set-like well-order gives a represented enumeration of the sets by the ordinals, by assigning to each set the order type of its initial segment. Soundness then gives $\operatorname{Con}(\mathsf{KM}_{\mathrm{GC}})$. Together the two consistency implications yield
+*Proof.* Start with $\mathrm{Con}(\mathsf{MT}_{\mathrm{pair}})$ and use ordinary first-order completeness for the displayed target sentences to obtain a model. The core interpretation and graph quotient give a $\mathsf{KM}$ model. The source's constructible universe $L$ is an inner model with a represented canonical set-like global well-order. The Marek--Mostowski inner-model theorem, in the form stated by Williams [2, Theorem 18], gives a class realization over $L$ satisfying $\mathsf{KM}$ and Global Choice. In that realization the set-like well-order gives a represented enumeration of the sets by the ordinals, by assigning to each set the order type of its initial segment. Soundness then gives $\mathrm{Con}(\mathsf{KM}_{\mathrm{GC}})$. Together the two consistency implications yield
 
-$$\operatorname{Con}(\mathsf{MT}_{\mathrm{pair}})\ \longleftrightarrow\ \operatorname{Con}(\mathsf{KM}_{\mathrm{GC}}).$$ This reverse argument uses the paper proof of the core restriction and the published inner-model theorem. ◻
+$$\mathrm{Con}(\mathsf{MT}_{\mathrm{pair}})\ \longleftrightarrow\ \mathrm{Con}(\mathsf{KM}_{\mathrm{GC}}).$$ This reverse argument uses the paper proof of the core restriction and the published inner-model theorem. ◻
 :::
 
 The audited Lean endpoint is the implication from $\mathsf{KM}_{\mathrm{GC}}$ to $\mathsf{MT}_{\mathrm{pair}}$.
